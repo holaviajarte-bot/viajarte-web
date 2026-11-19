@@ -55,7 +55,7 @@ a.cotizar:hover{background:#6B2737 !important;color:#FFFFF8 !important}
   #valores ul{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px 10px !important;justify-items:start !important}#valores li{white-space:normal !important;gap:8px !important}#valores li strong{font-size:16px !important}#valores li > span{width:32px !important;height:32px !important}
 }
 @media (max-width: 760px){
-  nav a[href="#como"],nav a[href="#destinos"],nav a[href="#viajeros"],nav a[href="#nosotras"],nav a[href="#contacto"]{display:none !important}
+  nav a[href="#como"],nav a[href="#destinos"],nav a[href="#viajeros"],nav a[href="#nosotras"],nav a[href="#preguntas"],nav a[href="#contacto"]{display:none !important}
   nav{flex-wrap:nowrap !important;padding:12px 16px !important}
   nav a[href="#inicio"]{font-size:30px !important}
 }
@@ -388,6 +388,7 @@ src="https://www.facebook.com/tr?id=1457643372890743&ev=PageView&noscript=1"
         <a href="#destinos" aria-current="false" data-bind-aria-current="curDestinos" style="color: #2A1A1F; text-decoration: none">Destinos</a>
         <a href="#viajeros" aria-current="false" data-bind-aria-current="curViajeros" style="color: #2A1A1F; text-decoration: none">Viajeros</a>
         <a href="#nosotras" aria-current="false" data-bind-aria-current="curNosotras" style="color: #2A1A1F; text-decoration: none">Nosotras</a>
+        <a href="#preguntas" aria-current="false" data-bind-aria-current="curPreguntas" style="color: #2A1A1F; text-decoration: none">Preguntas frecuentes</a>
         <a href="#contacto" aria-current="false" data-bind-aria-current="curContacto" style="color: #2A1A1F; text-decoration: none">Contacto</a>
         <a href="https://wa.me/5491126536802" style="background: #6B2737; color: #FFFFF8; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: 500; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Escribinos</a>
         <button type="button" class="menu-btn" data-on-click="toggleMenu" aria-expanded="false" data-bind-aria-expanded="menuExp" aria-controls="menu-movil" aria-label="Abrir menú" data-bind-aria-label="menuLabel"><svg class="i-abrir" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="i-cerrar" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
@@ -399,6 +400,7 @@ src="https://www.facebook.com/tr?id=1457643372890743&ev=PageView&noscript=1"
         <a href="#destinos" aria-current="false" data-bind-aria-current="curDestinos" data-on-click="cerrarMenu">Destinos</a>
         <a href="#viajeros" aria-current="false" data-bind-aria-current="curViajeros" data-on-click="cerrarMenu">Viajeros</a>
         <a href="#nosotras" aria-current="false" data-bind-aria-current="curNosotras" data-on-click="cerrarMenu">Nosotras</a>
+        <a href="#preguntas" aria-current="false" data-bind-aria-current="curPreguntas" data-on-click="cerrarMenu">Preguntas frecuentes</a>
         <a href="#contacto" aria-current="false" data-bind-aria-current="curContacto" data-on-click="cerrarMenu">Contacto</a>
       </div>
     </div>
@@ -1558,6 +1560,7 @@ class Component extends DCLogic {
       curDestinos: (this.state.pagina === 'destinos' || (this.state.pagina || '').indexOf('viaje-') === 0) ? 'page' : 'false',
       curViajeros: this.state.pagina === 'viajeros' ? 'page' : 'false',
       curNosotras: this.state.pagina === 'nosotras' ? 'page' : 'false',
+      curPreguntas: typeof window !== 'undefined' && window.location.hash === '#preguntas' ? 'page' : 'false',
       curContacto: typeof window !== 'undefined' && window.location.hash === '#contacto' ? 'page' : 'false',
       menuAbierto: !!this.state.menuAbierto,
       menuExp: this.state.menuAbierto ? 'true' : 'false',
