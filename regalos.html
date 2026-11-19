@@ -1,0 +1,3515 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lista de regalos · Viajarte</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Lista de regalos para la luna de miel, armada con Viajarte.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Viajarte">
+<meta property="og:title" content="Nuestra lista de regalos para la luna de miel">
+<meta property="og:description" content="Regalanos una parte de nuestro viaje o hacé un aporte. ¡Gracias!">
+<meta property="og:image" content="https://agenciaviajarte.com.ar/assets/og-viajarte.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+/* Estética de invitación de boda sobre la marca Viajarte: fondo blanco, líneas finas, foto en arco, serif para nombres y bordó como único acento. */
+:root{
+  --bg:#FFFFFF; --ivory:#FBF8F3; --line:#E9E1D6; --line-2:#D9CDBE;
+  --ink:#2A1A1F; --muted:#6E6064; --wine:#6B2737; --wine-dark:#521B29; --wine-soft:#F6EEF0;
+  --gold:#B8955A; --olive:#4E5D3D; --olive-soft:#EEF0E6;
+  --ok:#2F6B3A; --ok-soft:#E5F0E2; --warn:#7A5200; --warn-soft:#FBF0D9; --err:#A3242F;
+  --display:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--wine)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.angosto{max-width:760px}
+.small{font-size:13px;color:var(--muted)}
+.caps{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold)}
+.orn::before,.orn::after{content:"";width:56px;height:1px;background:var(--gold);opacity:.7}
+.orn i{width:7px;height:7px;border:1px solid var(--gold);transform:rotate(45deg);display:block}
+.demo{border-bottom:1px solid var(--line);background:var(--ivory);font-size:13px;color:var(--muted)}
+.demo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:8px}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:3px;background:#fff}
+.seg button{border:0;background:transparent;padding:6px 14px;border-radius:999px;min-height:34px;font-size:13px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--wine);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 24px;border-radius:999px;border:1px solid var(--wine);background:var(--wine);color:#fff;font-weight:500;text-decoration:none;text-align:center;letter-spacing:.02em}
+.btn:hover{background:var(--wine-dark);border-color:var(--wine-dark);color:#fff}
+.btn-o{background:transparent;color:var(--wine)}
+.btn-o:hover{background:var(--wine);color:#fff}
+.btn-q{background:transparent;border-color:var(--line-2);color:var(--ink)}
+.btn-q:hover{background:var(--ivory);border-color:var(--line-2);color:var(--ink)}
+.btn-sm{min-height:38px;padding:7px 16px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.linkbtn{border:0;background:none;padding:6px 0;min-height:36px;color:var(--wine);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.marca{display:flex;justify-content:center;padding-block:22px 0}
+.logo{font-family:var(--display);font-size:26px;font-weight:600;color:var(--wine);text-decoration:none;letter-spacing:.02em}
+.logo em{font-weight:500}
+.portada{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;padding-block:28px 56px}
+.arco{width:min(340px,76vw);aspect-ratio:1/1;border-radius:2px;overflow:hidden;outline:1px solid var(--line-2);outline-offset:9px;margin-top:10px;background:var(--ivory)}
+.arco img{width:100%;height:100%;object-fit:cover;display:block}
+.nombres{font-size:clamp(54px,9vw,92px);font-weight:500;color:var(--ink);letter-spacing:.01em;line-height:1}
+.nombres em{font-style:italic;color:var(--wine);font-weight:400;font-size:.8em;padding-inline:.12em}
+.fecha{font-family:var(--display);font-size:24px;letter-spacing:.32em;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.destino{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--olive);font-weight:500}
+.mensaje{font-family:var(--display);font-style:italic;font-size:22px;line-height:1.45;color:var(--ink);max-width:34ch}
+.cotiz{font-size:12.5px;color:var(--muted);max-width:52ch}
+.seccion{padding-block:56px;border-top:1px solid var(--line)}
+.sec-t{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;margin-bottom:34px}
+.sec-t h2{font-size:clamp(38px,5vw,52px)}
+.sec-t p{color:var(--muted);max-width:54ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.regalo{display:flex;flex-direction:column;gap:12px;text-align:center}
+.regalo .foto{position:relative;padding:8px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.regalo .foto img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:2px}
+.sello{position:absolute;inset:8px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.72)}
+.sello span{font-family:var(--display);font-style:italic;font-size:30px;color:var(--wine);border-top:1px solid var(--wine);border-bottom:1px solid var(--wine);padding:2px 16px}
+.regalo h3{font-size:26px}
+.regalo .desc{font-size:14.5px;color:var(--muted);max-width:34ch;margin-inline:auto}
+.regalo .precio{font-size:15px;font-variant-numeric:tabular-nums}
+.regalo .precio small{color:var(--muted);font-size:13px}
+.prog{display:flex;flex-direction:column;gap:6px;align-items:center}
+.barra{width:100%;max-width:220px;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--wine)}
+.prog span{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.regalo .btn{align-self:center;min-width:180px;margin-top:auto}
+.fijos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+.fijo{border:1px solid var(--line);border-radius:6px;padding:28px 24px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;background:var(--ivory)}
+.fijo h3{font-size:28px}
+.fijo p{color:var(--muted);font-size:14.5px;max-width:36ch}
+.casan{background:var(--ivory);border-top:1px solid var(--line);text-align:center}
+.casan .wrap{padding-block:48px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.casan h2{font-size:clamp(34px,4.5vw,46px)}
+.casan h2 em{color:var(--wine)}
+.pie{border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);text-align:center}
+.pie .wrap{padding-block:18px;display:flex;flex-direction:column;gap:4px}
+.ov{position:fixed;inset:0;background:rgba(42,26,31,.45);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
+.modal{background:#fff;border-radius:14px;width:500px;max-width:100%;max-height:100%;overflow-y:auto;padding:26px;display:flex;flex-direction:column;gap:18px}
+.m-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.m-head h3{font-size:32px}
+.x{border:0;background:transparent;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.x:hover{background:var(--ivory)}
+.pasos{display:flex;gap:6px}
+.pasos span{flex:1;height:2px;background:var(--line)}
+.pasos span.on{background:var(--wine)}
+.resumen{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px}
+.resumen img{width:60px;height:60px;border-radius:4px;object-fit:cover;flex:none}
+.resumen b{display:block;font-family:var(--display);font-size:20px;font-weight:500}
+.resumen small{color:var(--muted);font-size:13px}
+.opciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opciones button,.monedas button{border:1px solid var(--line-2);background:#fff;border-radius:8px;min-height:62px;padding:8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.opciones button small{color:var(--muted);font-size:12.5px}
+.opciones button[aria-pressed="true"],.monedas button[aria-pressed="true"]{border-color:var(--wine);background:var(--wine-soft);color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine)}
+.monedas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.monedas button{min-height:48px}
+.campo{display:flex;flex-direction:column;gap:6px;min-width:0}
+.campo label,.campo .lbl{font-size:13.5px;font-weight:500}
+.campo .ayuda{font-size:12.5px;color:var(--muted)}
+.campo input,.campo textarea,.campo select{font:inherit;border:1px solid var(--line-2);border-radius:8px;padding:11px 13px;background:#fff;color:var(--ink);min-height:46px;width:100%}
+.campo textarea{min-height:84px;resize:vertical}
+.campo input:focus,.campo textarea:focus,.campo select:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 1px var(--wine)}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px}
+.total strong{font-size:22px;font-variant-numeric:tabular-nums;font-weight:600}
+.total span{color:var(--muted);font-size:13.5px}
+.err{color:var(--err);font-size:13.5px}
+.monto-grande{font-family:var(--display);font-size:46px;font-weight:500;color:var(--wine);font-variant-numeric:lining-nums tabular-nums;line-height:1}
+.datos{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0}
+.dato{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line)}
+.dato:first-child{border-top:0}
+.dato dt{font-size:12px;color:var(--muted)}
+.dato dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.copiar{border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;color:var(--wine);min-height:36px;flex:none}
+.aviso{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:13.5px}
+.ok-ic{width:60px;height:60px;border-radius:50%;border:1px solid var(--ok);color:var(--ok);display:flex;align-items:center;justify-content:center;margin-inline:auto}
+.p-top{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding-block:36px 8px}
+.p-top h1{font-size:clamp(40px,6vw,60px)}
+.p-top h1 em{color:var(--wine);font-style:italic;font-weight:400}
+.juntado{display:flex;flex-direction:column;align-items:center;gap:4px;padding-block:18px 6px}
+.juntado b{font-family:var(--display);font-size:clamp(46px,7vw,64px);font-weight:500;color:var(--wine);font-variant-numeric:lining-nums tabular-nums;line-height:1}
+.juntado span{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.compartir{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 18px;max-width:100%}
+.compartir code{font-family:var(--body);font-size:14px;overflow-wrap:anywhere;min-width:0}
+.tabs{display:flex;justify-content:center;gap:4px;border-bottom:1px solid var(--line);margin-top:26px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:12px 18px;min-height:46px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;font-size:15px}
+.tabs button[aria-selected="true"]{color:var(--wine);border-bottom-color:var(--wine);font-weight:500}
+.tab{padding-block:28px 56px;display:flex;flex-direction:column;gap:22px}
+.ayuda-tab{text-align:center;color:var(--muted);font-size:14.5px;max-width:60ch;margin-inline:auto}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.filtros button{border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:6px 16px;min-height:38px;font-size:14px}
+.filtros button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.filas{border-top:1px solid var(--line)}
+.fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.fila .quien{font-family:var(--display);font-size:22px;font-weight:500;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fila .que{font-size:14px;color:var(--muted)}
+.fila .men{grid-column:1/-1;font-family:var(--display);font-style:italic;font-size:18px;color:var(--ink)}
+.fila .monto{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.fila .monto small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.fila .acc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px;font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.02em}
+.pill.pend{background:var(--warn-soft);color:var(--warn)}
+.pill.conf{background:var(--ok-soft);color:var(--ok)}
+.pill.agr{background:var(--olive-soft);color:var(--olive)}
+.pill.sug{background:var(--wine-soft);color:var(--wine)}
+.nota{font-size:12.5px;color:var(--warn)}
+.agr-box{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;background:var(--ivory);border-radius:8px;padding:12px}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.item{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 14px;border:1px solid var(--line);border-radius:8px;padding:12px;align-items:start}
+.item img{width:84px;height:84px;object-fit:cover;border-radius:4px;grid-row:span 3}
+.item b{font-family:var(--display);font-size:21px;font-weight:500;line-height:1.15}
+.item .meta{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.item .acc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.item .barra{max-width:none}
+.bloque{display:flex;flex-direction:column;gap:14px}
+.bloque > h2{font-size:32px;text-align:center}
+.caja{border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.caja.suave{background:var(--ivory)}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.foto-prev{display:flex;gap:14px;align-items:center}
+.foto-prev img{width:84px;height:84px;border-radius:4px;object-fit:cover;background:var(--ivory);flex:none}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:16px;margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+legend{font-family:var(--display);font-size:22px;padding:0 6px}
+.pin-in{display:flex;gap:10px;justify-content:center}
+.pin-in input{width:54px;height:62px;text-align:center;font-size:24px;border:1px solid var(--line-2);border-radius:8px;font-family:var(--body);background:#fff;color:var(--ink)}
+.pin-in input:focus{outline:none;border-color:var(--wine);box-shadow:0 0 0 1px var(--wine)}
+.login{max-width:420px;margin:48px auto 64px;display:flex;flex-direction:column;gap:16px;text-align:center}
+.tabla{width:100%;border-collapse:collapse;font-size:14.5px}
+.tabla th{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line-2)}
+.tabla td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle;font-variant-numeric:tabular-nums}
+.tabla td b{font-family:var(--display);font-size:20px;font-weight:500}
+.scroll{overflow-x:auto}
+.cotiz-box{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;justify-content:center}
+.cotiz-box .campo{width:180px}
+.msg-copia{white-space:pre-wrap;background:var(--ivory);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:14.5px}
+.tarjeta{align-self:center;width:300px;max-width:100%;border:1px solid var(--line-2);outline:1px solid var(--line);outline-offset:-8px;padding:26px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;background:#fff}
+.t-nom{font-family:var(--display);font-size:34px;line-height:1}
+.t-nom em{color:var(--wine);font-style:italic}
+.qr{width:132px;height:132px}
+.qr img,.qr canvas{display:block;width:132px;height:132px}
+.recordatorio{display:flex;gap:12px;align-items:flex-start;border-left:0;background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:12px 14px;font-size:14px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:80;max-width:calc(100% - 32px);text-align:center}
+@media (max-width: 860px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .items{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 560px){
+  .grid,.fijos,.dos,.opciones{grid-template-columns:minmax(0,1fr)}
+  .fecha{font-size:20px;letter-spacing:.24em}
+  .modal{padding:18px}
+  .compartir{border-radius:14px;padding:10px;justify-content:flex-start}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+/* --- agregados para la versión real --- */
+.cargando{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--muted)}
+.cargando .orn{animation:latir 1.4s ease-in-out infinite}
+@keyframes latir{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.cargando .orn{animation:none}}
+.demo-aviso{text-align:center;font-size:13px;color:var(--warn);background:var(--warn-soft);padding:8px 16px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--wine);flex:none}
+.sin-foto{width:100%;height:100%;min-height:120px;display:flex;align-items:center;justify-content:center;background:var(--ivory)}
+.sin-foto.mini{min-height:0;width:64px;height:64px;border-radius:6px;grid-row:span 3}
+.lbl{font-weight:500;font-size:14px}
+.legal{padding-block:24px 64px;display:flex;flex-direction:column;gap:14px}
+.legal h1{font-size:clamp(34px,6vw,48px);text-align:center}
+.legal h2{font-size:26px;margin-top:18px}
+.legal p,.legal li{font-size:15px;color:var(--ink)}
+.legal ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.btn[disabled]{opacity:.6;cursor:default}
+/* --- regalos sin fotos: tarjetas tipo invitación con ícono de línea --- */
+.grid{gap:24px}
+.regalo{position:relative;background:#fff;border:1px solid var(--line);border-radius:4px;padding:36px 22px 28px;gap:12px}
+.regalo::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:2px;pointer-events:none}
+.regalo > *{position:relative}
+.r-ico{width:68px;height:68px;border-radius:50%;border:1px solid var(--gold);color:var(--wine);display:flex;align-items:center;justify-content:center;margin:0 auto 6px;position:relative;background:#fff}
+.r-ico::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid rgba(184,149,90,.32)}
+.regalo h3{font-size:27px}
+.regalo .precio{font-family:var(--display);font-size:25px;font-weight:500;display:flex;flex-direction:column;line-height:1.15;margin-top:2px}
+.regalo .precio small{font-family:var(--body);font-size:13px;font-weight:400}
+.regalo .sello{position:static;inset:auto;background:none;display:flex;justify-content:center;margin:2px 0}
+.regalo .sello span{font-family:var(--display);font-style:italic;font-size:24px;color:var(--wine);border-top:1px solid var(--wine);border-bottom:1px solid var(--wine);padding:0 16px;line-height:1.5}
+.regalo.lleno{background:var(--ivory)}
+.regalo.lleno .r-ico,.regalo.lleno h3,.regalo.lleno .desc,.regalo.lleno .precio{opacity:.55}
+.fijo{position:relative;background:var(--ivory);border-radius:4px}
+.fijo .r-ico{background:transparent;margin-bottom:2px}
+.ico-mini{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);color:var(--wine);display:flex;align-items:center;justify-content:center;flex:none;background:#fff}
+.item{grid-template-columns:46px minmax(0,1fr)}
+.item .ico-mini{grid-row:span 3}
+/* --- v3: fotos de regalos, guía de novios, estados --- */
+.regalo{padding:10px 10px 26px}
+.regalo .foto{padding:0;border:0;border-radius:2px;overflow:hidden}
+.regalo .foto img{aspect-ratio:4/3;border-radius:2px}
+.regalo > h3,.regalo > .desc,.regalo > .precio,.regalo > .prog,.regalo > .sello{padding-inline:12px}
+.regalo.lleno .foto img{filter:grayscale(.6);opacity:.7}
+.sub-t{font-size:26px;text-align:center;margin:8px 0 18px;font-style:italic;color:var(--wine)}
+.grid + .sub-t{margin-top:44px}
+.thumb{width:72px;height:72px;object-fit:cover;border-radius:4px;grid-row:span 3;background:var(--ivory)}
+.item{grid-template-columns:72px minmax(0,1fr)}
+.resumen .thumb{width:60px;height:60px;grid-row:auto}
+.foto-prev img#it-prev,.foto-prev img#pf-prev{object-fit:cover}
+.guia{border:1px solid var(--gold);border-radius:10px;padding:18px 18px 14px;background:#fff;text-align:left;display:flex;flex-direction:column;gap:12px;width:100%;max-width:640px;margin-inline:auto}
+.guia .caps{text-align:center;color:var(--wine)}
+.guia ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.guia li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.guia li > div{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.guia li b{font-family:var(--display);font-size:21px;font-weight:500;line-height:1.2}
+.guia li small{font-size:13.5px;color:var(--muted)}
+.guia .n{width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;color:var(--muted)}
+.guia li.hecho .n{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.guia li.actual .n{background:var(--wine);border-color:var(--wine);color:#fff}
+.guia li.actual{background:var(--wine-soft);margin-inline:-10px;padding:10px;border-radius:8px}
+.guia #publicar{margin-top:6px}
+.guia .no-pub{font-size:13px;color:var(--warn);background:var(--warn-soft);padding:8px 12px;border-radius:6px;text-align:center}
+.estado-ok{border:1px solid var(--ok);background:var(--ok-soft);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:center;width:100%;max-width:640px;margin-inline:auto}
+.estado-ok .ok-line{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:26px;color:var(--ok)}
+.compartir-g{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.estado-ok .link-l{overflow-wrap:anywhere;text-align:center}
+.aviso-nuevos{display:flex;align-items:center;gap:10px;border:1px solid var(--gold);background:#FFF9EC;color:var(--ink);border-radius:999px;padding:8px 18px;font:inherit;font-weight:500;cursor:pointer;margin-inline:auto}
+.aviso-nuevos svg{color:var(--gold);flex:none}
+.pill.nuevo{background:#FFF1D6;color:#7A5200}
+.fila.nueva{background:#FFFBF2;box-shadow:inset 3px 0 0 var(--gold);padding-left:14px;padding-right:10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stats > div{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:2px;background:#fff}
+.stats b{font-family:var(--display);font-size:34px;font-weight:500;line-height:1;color:var(--wine)}
+.stats span{font-size:13px;color:var(--muted)}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* --- ajustes: QR de la tarjeta y miniaturas --- */
+.tarjeta .qr{width:180px;height:180px;margin-inline:auto}
+.tarjeta .qr canvas,.tarjeta .qr img{display:block;width:100%!important;height:100%!important}
+.item img.thumb{width:72px;height:72px;object-fit:cover;border-radius:4px;grid-row:span 3}
+.item{column-gap:16px}
+.item > b,.item > .meta,.item > .barra{min-width:0}
+
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1457643372890743');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+<main id="app"><noscript><p style="padding:40px 16px;text-align:center">Para ver la lista de regalos, activen JavaScript en su navegador.</p></noscript></main>
+<div id="extra"></div>
+<div id="modal-root"></div>
+<div id="toast-root" aria-live="polite"></div>
+<template id="tpl-terminos">
+<p class="caps" style="text-align:center">Lista de regalos</p>
+<h1>Términos y condiciones</h1>
+<div class="orn" aria-hidden="true"><i></i></div>
+<p class="small" style="text-align:center">Última actualización: octubre de 2026</p>
+
+<h2>1. Qué es este servicio</h2>
+<p>La lista de regalos de Viajarte (Legajo N° 19911) es un servicio gratuito que ofrecemos a parejas que reservaron su luna de miel con nosotras. Permite armar una página para que sus invitados les regalen partes del viaje o aportes en dinero.</p>
+<ul>
+  <li>Para acceder, la pareja tiene que tener reservada su luna de miel con Viajarte y abonado al menos el 50% del hotel.</li>
+  <li>Si la reserva se cancela y la pareja no viaja con Viajarte, la lista se da de baja. Si lo prefieren, pueden mantenerla activa abonando un pago único de USD 50.</li>
+  <li>Mientras una lista está dada de baja o pausada, los invitados no pueden hacer regalos desde ella.</li>
+</ul>
+
+<h2>2. El dinero va directo a los novios</h2>
+<ul>
+  <li>Viajarte no recibe, no administra ni retiene el dinero de los regalos. Cada invitado transfiere directamente a la cuenta bancaria, billetera virtual o link de Mercado Pago que cargaron los novios.</li>
+  <li>Los datos de cobro son cargados y controlados exclusivamente por los novios, que son responsables de que sean correctos.</li>
+  <li>Viajarte no cobra comisiones. Si los novios usan Mercado Pago, esa plataforma puede cobrarles su propia comisión.</li>
+  <li>Viajarte no interviene en reclamos, devoluciones o errores de transferencia entre invitados y novios.</li>
+</ul>
+
+<h2>3. Precios de referencia</h2>
+<ul>
+  <li>Los precios de la lista están en dólares y son de referencia. El equivalente en pesos usa una cotización que Viajarte actualiza periódicamente.</li>
+  <li>Lo que se regala es dinero para los novios, que lo usan como quieran. Regalar un ítem no implica una reserva ni una compra automática.</li>
+  <li>Los servicios marcados como “Reservado con Viajarte” ya fueron contratados por los novios.</li>
+  <li>Los novios pueden sumar regalos propios, para el viaje o para su casa, con el precio que elijan en pesos o en dólares. Viajarte no vende, entrega ni garantiza esos productos.</li>
+  <li>Las sugerencias que los novios suman a su lista pueden reservarse con Viajarte hasta 15 días antes del viaje, sujetas a disponibilidad. Las tarifas y condiciones de pago y cancelación dependen de cada proveedor y pueden cambiar. Si el precio final es mayor que el de referencia, la diferencia queda a cargo de los novios.</li>
+</ul>
+
+<h2>4. Cómo funciona un regalo</h2>
+<ul>
+  <li>El invitado deja su nombre y su WhatsApp (y, si quiere, un mensaje) y recién después ve los datos para transferir. El regalo queda anotado como pendiente. El WhatsApp del invitado solo lo ven los novios, para poder agradecerle; los invitados no ven el WhatsApp de los novios.</li>
+  <li>Los novios confirman cada regalo cuando ven el dinero en su cuenta. Si un regalo pendiente no se confirma en 7 días, vuelve a quedar disponible para otros invitados; los novios lo pueden confirmar igual si la transferencia llegó.</li>
+  <li>Los invitados ven qué parte de cada regalo ya se cubrió, pero no quién regaló ni cuánto. Los novios ven el detalle completo.</li>
+  <li>La lista cierra 30 días después de la fecha de casamiento.</li>
+</ul>
+
+<h2>5. Responsabilidad de los novios</h2>
+<p>Los novios se comprometen a cargar información verdadera, a no usar la lista para fines distintos de recibir regalos de su casamiento y a cuidar el PIN de acceso a su panel. Si lo pierden o creen que alguien más lo conoce, pueden pedirnos uno nuevo por WhatsApp.</p>
+
+<h2>6. Privacidad</h2>
+<ul>
+  <li>Guardamos los datos necesarios para que la lista funcione: los de los novios (nombres, fecha, foto, mensaje y datos de cobro) y los de cada regalo (nombre y WhatsApp del invitado, mensaje, monto y fecha).</li>
+  <li>Los datos de cobro solo se muestran a quien elige hacer un regalo. El WhatsApp y los mensajes de los invitados solo los ven los novios, para poder agradecer.</li>
+  <li>No vendemos ni compartimos estos datos con terceros, ni los usamos para enviar publicidad a los invitados.</li>
+  <li>La página usa el píxel de Meta para medir visitas, como el resto del sitio de Viajarte.</li>
+  <li>Cualquier persona puede pedirnos que corrijamos o borremos sus datos escribiendo a holaviajarte@gmail.com, según la Ley 25.326 de Protección de Datos Personales.</li>
+</ul>
+
+<h2>7. Cambios y baja del servicio</h2>
+<p>Viajarte puede actualizar estos términos o dar de baja una lista que se use de forma indebida. Si tienen dudas, escríbannos a holaviajarte@gmail.com o por WhatsApp al +54 9 11 2653-6802.</p>
+<p style="text-align:center;margin-top:12px"><a class="btn btn-o" href="javascript:history.back()">Volver</a></p>
+
+</template>
+<script>
+/* qrcode-generator 1.4.4 · (c) Kazuhiko Arase · MIT */
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+(function(){
+  'use strict';
+  const API = "https://script.google.com/macros/s/AKfycbyoy5Q1mvZOVodDGOIEpoAuyEvPRZYNuLPsYA4pEdRs92FoSTR6yg16Th2cbBBPRPQ/exec";
+  const WA = '5491126536802';
+  const ORIGEN = window.__ORIGEN__ || location.origin;
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const app = $('#app'), extra = $('#extra');
+  let COTIZ = 1450, COTIZ_FECHA = '';
+  const ars = usd => '$' + Math.round(usd * COTIZ).toLocaleString('es-AR');
+  const usdf = n => 'USD ' + Math.round(n).toLocaleString('es-AR');
+  const iso2 = iso => { if (!iso) return ''; const [y,m,d] = iso.slice(0,10).split('-'); return `${d}/${m}/${y}`; };
+  const fechaHora = t => { if (!t) return ''; const h = String(t).slice(11, 16); return iso2(t) + (h ? ' ' + h + ' h' : ''); };
+  const dm = iso => { if (!iso) return ''; const [y,m,d] = iso.slice(0,10).split('-'); return `${d}/${m}`; };
+  const isoPuntos = iso => { if (!iso) return ''; const [y,m,d] = iso.split('-'); return `${d} · ${m} · ${y}`; };
+  const hoyISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
+  const dias = (a, b) => { const pa = a.split('-').map(Number), pb = b.split('-').map(Number); return Math.round((Date.UTC(pb[0],pb[1]-1,pb[2]) - Date.UTC(pa[0],pa[1]-1,pa[2])) / 864e5); };
+  const sumarDias = (iso, n) => { const p = iso.split('-').map(Number); return new Date(Date.UTC(p[0],p[1]-1,p[2]+n)).toISOString().slice(0,10); };
+  const faltan = iso => { const n = dias(hoyISO(), iso); return n > 1 ? `Faltan ${n} días` : n === 1 ? 'Falta 1 día' : n === 0 ? '¡Es hoy!' : ''; };
+  const slugDe = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+y\s+|\s*&\s*/g,'-y-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const orn = '<div class="orn" aria-hidden="true"><i></i></div>';
+  const ico = {
+    check:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>',
+    wa:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3a8.5 8.5 0 1 1 15.5-4.6z"/></svg>',
+    x:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    ok:'<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>'
+  };
+  const ICONOS = {
+    avion:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+    cama:'<path d="M2 19v-6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6M2 17h20"/><path d="M4 11V7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5V11"/><path d="M7 11V9.5h4V11M13 11V9.5h4V11"/>',
+    mar:'<circle cx="12" cy="7" r="3"/><path d="M2 14c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 18.5c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/>',
+    barco:'<path d="M3 17h18l-2 3.5H5z"/><path d="M12 3v14"/><path d="M12 4.5 18.5 14H12"/><path d="M12 8l-4.5 6H12"/>',
+    copas:'<path d="M5.5 3h5l-.4 4.6a2.1 2.1 0 0 1-4.2 0z"/><path d="M8 9.7V19M5.5 19.5h5"/><path d="M13.5 3h5l-.4 4.6a2.1 2.1 0 0 1-4.2 0z"/><path d="M16 9.7V19M13.5 19.5h5"/>',
+    auto:'<path d="M5 16v-4.5L7 6.5h10l2 5V16"/><path d="M3 16h18v2.5H3zM5 11.5h14"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/>',
+    mapa:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+    hoja:'<path d="M5 19.5C5 11 10.5 5 20 4.5 19.5 14 13.5 19.5 5 19.5z"/><path d="M5 19.5 13 11.5"/>',
+    camara:'<path d="M4 8.5h3l2-3h6l2 3h3V19H4z"/><circle cx="12" cy="13.3" r="3.3"/>',
+    corazon:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    regalo:'<path d="M4 11h16v9H4zM3 7.5h18V11H3zM12 7.5V20"/><path d="M12 7.5C10.5 4 7 4 7.3 6.2 7.5 7.5 12 7.5 12 7.5zM12 7.5c1.5-3.5 5-3.5 4.7-1.3-.2 1.3-4.7 1.3-4.7 1.3z"/>'
+  };
+  const iconoClave = n => { const t = String(n || '').toLowerCase();
+    if (/vuelo|avi[oó]n|a[eé]re|pasaje/.test(t)) return 'avion';
+    if (/buceo|snorkel|bautismo|nado|surf|kayak|playa/.test(t)) return 'mar';
+    if (/barco|catamar|lancha|velero|navega|crucero/.test(t)) return 'barco';
+    if (/cena|almuerzo|comida|restaurant|desayuno|degustaci|vino|brindis|picnic/.test(t)) return 'copas';
+    if (/noche|hotel|pousada|alojamiento|resort|caba[ñn]a|estad[ií]a|upgrade|suite|habitaci|decoraci/.test(t)) return 'cama';
+    if (/spa|masaje|relax/.test(t)) return 'hoja';
+    if (/traslado|auto|transfer|alquiler|buggy/.test(t)) return 'auto';
+    if (/foto|sesi[oó]n/.test(t)) return 'camara';
+    if (/aporte|libre/.test(t)) return 'corazon';
+    if (/excursi|tour|visita|paseo|city|trekking|safari/.test(t)) return 'mapa';
+    return 'regalo'; };
+  const icono = (n, tam) => `<svg aria-hidden="true" width="${tam || 28}" height="${tam || 28}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">${ICONOS[iconoClave(n)] || ICONOS.regalo}</svg>`;
+  const F = n => '/assets/img/regalos/' + n + '.jpg';
+  const FOTOS = { avion: F('vuelo'), cama: F('habitacion'), mar: F('buceo'), barco: F('barco'), copas: F('cena'), hoja: F('spa'), auto: F('traslado'), mapa: F('barco'), casa: F('casa') };
+  const fotoDefecto = it => it && it.categoria === 'casa' ? FOTOS.casa : (FOTOS[iconoClave(it && it.nombre)] || FOTOS.barco);
+  const fotoItem = it => (it && it.foto) || fotoDefecto(it);
+  const thumb = it => `<img class="thumb" src="${esc(fotoItem(it))}" alt="" loading="lazy">`;
+  const numAr = v => { const n = parseFloat(String(v ?? '').trim().replace(/\.(?=\d{3}(?:\D|$))/g, '').replace(',', '.')); return isFinite(n) ? n : 0; };
+  const pesos = n => '$' + Math.round(n).toLocaleString('es-AR');
+  const montoTxt = (v, mon) => mon === 'ARS' ? pesos(v) : usdf(v);
+  const otroTxt = (v, mon) => mon === 'ARS' ? '≈ ' + usdf(v / COTIZ) : '≈ ' + pesos(v * COTIZ);
+  const icoMini = n => `<span class="ico-mini" aria-hidden="true">${icono(n, 22)}</span>`;
+  const px = (ev, data) => { try { if (window.fbq) fbq('track', ev, data || {}); } catch(e){} };
+  const guardar = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e){} };
+  const recuperar = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
+  function toast(t){ const r = $('#toast-root'); r.innerHTML = '<div class="toast" role="status">'+esc(t)+'</div>'; clearTimeout(toast.t); toast.t = setTimeout(()=> r.innerHTML='', 3000); }
+  function copiar(txt, btn){
+    const fallback = () => { const el = btn.closest('.dato')?.querySelector('dd') || btn.parentElement.querySelector('code') || btn.previousElementSibling; if (el){ const s = getSelection(); const rg = document.createRange(); rg.selectNodeContents(el); s.removeAllRanges(); s.addRange(rg); toast('Seleccionado: cópienlo con Ctrl+C o mantengan apretado'); } };
+    try { navigator.clipboard.writeText(txt).then(() => toast('Copiado'), fallback); } catch(e){ fallback(); }
+  }
+  const MENSAJES = {
+    'pin':'Ese PIN no es correcto. Revisen el mensaje que les mandamos por WhatsApp.',
+    'clave':'Clave incorrecta.',
+    'demasiados-intentos':'Hubo demasiados intentos. Esperen 15 minutos y vuelvan a probar.',
+    'sesion':'Su sesión venció. Vuelvan a entrar.',
+    'ya-regalado':'Alguien acaba de completar este regalo. Elijan otro o hagan un aporte libre.',
+    'cerrada':'Esta lista ya cerró.',
+    'no-existe':'No encontramos esta lista.',
+    'monto':'Revisen el monto.',
+    'falta-nombre':'Escriban su nombre.',
+    'datos':'Faltan datos obligatorios.',
+    'terminos':'Para publicar la lista tienen que aceptar los términos y condiciones.',
+    'mp':'El link de Mercado Pago no parece válido. Tiene que empezar con https:// y ser de Mercado Pago.',
+    'foto-grande':'La foto es muy pesada. Prueben con otra.',
+    'foto-invalida':'No pudimos leer la foto. Prueben con una JPG o PNG.',
+    'tiene-aportes':'No se puede: ya tiene aportes de invitados.',
+    'clave-corta':'La clave nueva tiene que tener al menos 6 caracteres.',
+    'bloqueada':'Esta lista está pausada. Para reactivarla, escríbannos por WhatsApp.',
+    'dolar':'No pudimos leer el dólar de DolarHoy ni de DolarApi. Queda el último valor; prueben en un rato.',
+    'tel':'Escriban su WhatsApp con código de área.',
+    'red':'No pudimos conectarnos. Revisen su conexión y vuelvan a intentar.'
+  };
+  const msjError = r => MENSAJES[r && r.error] || 'Algo salió mal. Vuelvan a intentar en un rato.';
+  async function apiGet(q){ try { const r = await fetch(API + '?' + new URLSearchParams(q)); return await r.json(); } catch(e){ return { ok:false, error:'red' }; } }
+  async function apiPost(d){ try { const r = await fetch(API, { method:'POST', body: JSON.stringify(d) }); return await r.json(); } catch(e){ return { ok:false, error:'red' }; } }
+  function cargando(txt){ app.innerHTML = `<div class="wrap"><div class="cargando" role="status">${orn}<p>${esc(txt || 'Cargando…')}</p></div></div>`; extra.innerHTML = ''; }
+  function ocupado(btn, si){ if (!btn) return; btn.disabled = si; if (si) { btn.dataset.txt = btn.innerHTML; btn.innerHTML = 'Un momento…'; } else if (btn.dataset.txt) btn.innerHTML = btn.dataset.txt; }
+  function comprimir(file, max){
+    return new Promise((ok, mal) => {
+      if (!file || !/^image\//.test(file.type)) return mal('foto-invalida');
+      const rd = new FileReader();
+      rd.onload = () => { const img = new Image(); img.onload = () => {
+        const k = Math.min(1, (max || 1400) / Math.max(img.width, img.height));
+        const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        ok(c.toDataURL('image/jpeg', 0.84));
+      }; img.onerror = () => mal('foto-invalida'); img.src = rd.result; };
+      rd.onerror = () => mal('foto-invalida'); rd.readAsDataURL(file);
+    });
+  }
+  const pie = () => `<footer class="pie"><div class="wrap"><span>Viajarte · Legajo N° 19911 · Buenos Aires, Argentina</span><span>Viajarte no recibe ni administra el dinero de los regalos: cada transferencia va directo a la cuenta de los novios. <a href="/lista/terminos">Términos y condiciones</a></span></div></footer>`;
+  const bandaCasan = () => `<section class="casan" aria-label="¿Se casan?"><div class="wrap">${orn}
+      <h2>¿Se casan? <em>Armamos su luna de miel</em></h2>
+      <p class="small">Viajarte · agencia especializada en lunas de miel y viajes en pareja</p>
+      <a class="btn btn-o" data-casan target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('¡Hola Viajarte! Vi una lista de regalos y nos casamos pronto. ¿Nos ayudan con la luna de miel?')}">${ico.wa}Escribinos por WhatsApp</a>
+      <a class="small" href="/" style="margin-top:4px">Conocé Viajarte</a></div></section>`;
+  document.addEventListener('click', e => { if (e.target.closest('[data-casan]')) px('Contact', { content_name: 'Lista de regalos: ¿Se casan?', method: 'whatsapp' }); });
+
+  // ============ RUTAS ============
+  const PREVIA = /vista=previa/.test(location.search + (window.__RUTA__ || ''));
+  const partes = (window.__RUTA__ || location.pathname).split('?')[0].replace(/\/+$/, '').split('/').filter(Boolean);
+  function iniciar(){
+    if (partes[0] === 'admin') return vistaAdmin();
+    if (partes[0] !== 'lista' || !partes[1]) return vistaIngresar();
+    if (partes[1] === 'ingresar') return vistaIngresar();
+    if (partes[1] === 'terminos') return vistaTerminos();
+    if (partes[2] === 'novios') return vistaNovios(partes[1]);
+    return vistaPublica();
+  }
+
+  // ============ LISTA PÚBLICA ============
+  let P = null, flujo = null;
+  async function vistaPublica(){
+    cargando('Cargando la lista…');
+    const r = await apiGet(Object.assign({ accion:'publica', slug: partes[1] }, PREVIA ? { previa: 1 } : {}));
+    if (!r.ok) return vistaNoExiste();
+    P = r;
+    COTIZ = P.cotiz || COTIZ; COTIZ_FECHA = P.cotizFecha || '';
+    renderPublica();
+    px('ViewContent', { content_name: 'Lista de regalos' });
+  }
+  function vistaNoExiste(){
+    document.title = 'Lista de regalos · Viajarte';
+    app.innerHTML = `<div class="marca"><a class="logo" href="/">Viaj<em>arte</em></a></div><div class="wrap"><div class="login">${orn}<h1 style="font-size:40px">No encontramos esta lista</h1><p class="small">Revisen que el link esté completo, tal como se lo pasaron los novios.</p><a class="btn btn-o" href="/">Ir a Viajarte</a></div></div>`;
+    extra.innerHTML = bandaCasan() + pie();
+  }
+  function renderPublica(){
+    const L = P.lista;
+    document.title = `${L.a} & ${L.b} · Lista de regalos`;
+    const cabecera = `<div class="marca"><a class="logo" href="/">Viaj<em>arte</em></a></div>
+      <section class="portada wrap">
+        <p class="caps">Nuestra luna de miel</p>
+        <div class="arco">${L.foto ? `<img src="${esc(L.foto)}" alt="Foto de ${esc(L.a)} y ${esc(L.b)}">` : `<div class="sin-foto">${orn}</div>`}</div>
+        <h1 class="nombres">${esc(L.a)}<em>&amp;</em>${esc(L.b)}</h1>
+        ${L.fecha ? `<p class="fecha">${isoPuntos(L.fecha)}</p>${faltan(L.fecha) ? `<p class="caps">${faltan(L.fecha)}</p>` : ''}` : ''}
+        ${orn}
+        <p class="destino">${esc(L.destino)}</p>
+        ${L.mensaje ? `<p class="mensaje">“${esc(L.mensaje)}”</p>` : ''}
+        ${(L.publicada || PREVIA) && !L.cerrada ? '<a class="btn" href="#regalos">Ver la lista de regalos</a>' : ''}
+      </section>`;
+    if (L.bloqueada) {
+      app.innerHTML = cabecera.replace('<a class="btn" href="#regalos">Ver la lista de regalos</a>', '') + `<section class="seccion"><div class="wrap sec-t"><h2>Esta lista no está disponible</h2>${orn}<p>Por el momento no se pueden hacer regalos desde esta página.</p></div></section>`;
+      extra.innerHTML = bandaCasan() + pie(); return;
+    }
+    const enPrevia = !L.publicada && PREVIA;
+    if (!L.publicada && !PREVIA) {
+      app.innerHTML = cabecera + `<section class="seccion"><div class="wrap sec-t"><h2>La lista todavía no está publicada</h2><p>Los novios la están preparando. Vuelvan a entrar en unos días.</p></div></section>`;
+      extra.innerHTML = bandaCasan() + pie(); return;
+    }
+    if (L.cerrada) {
+      app.innerHTML = cabecera + `<section class="seccion"><div class="wrap sec-t"><h2>La lista ya cerró</h2>${orn}<p>¡Gracias por acompañarnos y por todo el cariño!</p></div></section>`;
+      extra.innerHTML = bandaCasan() + pie(); return;
+    }
+    const tarjeta = it => {
+      const lleno = it.pct >= 100;
+      return `<article class="regalo${lleno ? ' lleno' : ''}">
+        <div class="foto"><img src="${esc(fotoItem(it))}" alt="" loading="lazy"></div>
+        <h3>${esc(it.nombre)}</h3>
+        ${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ''}
+        <p class="precio">${montoTxt(it.precio, it.moneda)}<small>${otroTxt(it.precio, it.moneda)}</small></p>
+        ${lleno ? '<p class="sello"><span>Regalado</span></p>' : `<div class="prog"><div class="barra" aria-hidden="true"><i style="width:${it.pct}%"></i></div><span>${it.pct ? it.pct + '% regalado' : 'Disponible'}</span></div>`}
+        <button type="button" class="btn ${lleno ? 'btn-q' : 'btn-o'}" data-regalar="${esc(it.id)}" ${lleno || enPrevia ? 'disabled' : ''}>${lleno ? 'Ya está regalado' : 'Regalar'}</button>
+      </article>`;
+    };
+    const viaje = P.items.filter(i => i.categoria !== 'casa').map(tarjeta).join('');
+    const casa = P.items.filter(i => i.categoria === 'casa').map(tarjeta).join('');
+    app.innerHTML = (enPrevia ? '<p class="demo-aviso">Vista previa: así la van a ver sus invitados cuando publiquen la lista. Todavía no se puede regalar.</p>' : '') + cabecera.replace('<a class="btn" href="#regalos">Ver la lista de regalos</a>', '<a class="btn" href="#regalos">Ver la lista de regalos</a>') + `
+      <section class="seccion" id="regalos"><div class="wrap">
+        <div class="sec-t"><p class="caps">Lista de regalos</p><h2>Elijan un regalo</h2>${orn}
+          <p>Pueden regalar algo completo o hacer un aporte por el monto que quieran. El regalo va directo a la cuenta de ${esc(L.a)} y ${esc(L.b)}.</p>
+          <p class="cotiz">Precios de referencia. Las conversiones usan el dólar oficial venta: $${COTIZ.toLocaleString('es-AR')}${COTIZ_FECHA ? ` (${fechaHora(COTIZ_FECHA)})` : ''}.</p></div>
+        ${viaje ? `${casa ? '<h3 class="sub-t">Nuestra luna de miel</h3>' : ''}<div class="grid">${viaje}</div>` : ''}
+        ${casa ? `<h3 class="sub-t">Para nuestra casa</h3><div class="grid">${casa}</div>` : ''}
+        <div class="fijos">
+          <div class="fijo"><div class="r-ico" aria-hidden="true">${icono('aporte')}</div><p class="caps">Para el viaje</p><h3>Aporte libre</h3><p>Un regalo en dinero por el monto que quieran.</p><button type="button" class="btn btn-o" data-regalar="libre" ${enPrevia ? 'disabled' : ''}>Elegir monto</button></div>
+          <div class="fijo"><div class="r-ico" aria-hidden="true">${icono('regalo')}</div><p class="caps">Algo distinto</p><h3>Otra cosa</h3><p>¿Pensaron otro regalo? Envíen dinero y cuéntenles para qué es.</p><button type="button" class="btn btn-o" data-regalar="otra" ${enPrevia ? 'disabled' : ''}>Regalar otra cosa</button></div>
+        </div>
+      </div></section>`;
+    extra.innerHTML = bandaCasan() + pie();
+  }
+  app.addEventListener('click', e => { const b = e.target.closest('[data-regalar]'); if (b && !b.disabled) abrirRegalo(b.dataset.regalar); });
+  const itemDe = id => P.items.find(i => i.id === id);
+  const nombreItem = id => id === 'libre' ? 'Aporte libre' : id === 'otra' ? 'Otra cosa' : (itemDe(id)?.nombre || '');
+  const nomP = () => `${P.lista.a} y ${P.lista.b}`;
+  function abrirRegalo(id){
+    const it = itemDe(id);
+    flujo = { id, paso:1, modo: it ? 'completo' : 'parcial', monto:'', moneda:'ARS', quien:'', msj:'', tel:'', para:'', err:'', datos:null, mon: it ? it.moneda : 'USD' };
+    if (it) flujo.falta = Math.max(0, it.precio * (1 - it.pct / 100));
+    renderModal(); px('InitiateCheckout', { content_name: nombreItem(id) });
+  }
+  function totalUsd(){ if (flujo.modo === 'completo') return flujo.mon === 'ARS' ? flujo.falta / COTIZ : flujo.falta; const m = numAr(flujo.monto); return flujo.moneda === 'USD' ? m : m / COTIZ; }
+  function totalHtml(){ const u = totalUsd(); if (flujo.modo === 'completo' && flujo.mon === 'ARS') return `<strong>${pesos(flujo.falta)}</strong><br><span>≈ ${usdf(u)}</span>`; if (flujo.modo === 'parcial' && flujo.moneda !== 'USD') return `<strong>${pesos(numAr(flujo.monto))}</strong><br><span>≈ ${usdf(u)}</span>`; return `<strong>${usdf(u)}</strong><br><span>≈ ${ars(u)}</span>`; }
+  function renderModal(){
+    const r = $('#modal-root');
+    if (!flujo){ r.innerHTML = ''; document.body.style.overflow=''; return; }
+    document.body.style.overflow='hidden';
+    const it = itemDe(flujo.id);
+    const titulo = flujo.paso === 3 ? '¡Gracias!' : flujo.paso === 1 ? 'Su regalo' : 'Cómo regalar';
+    const pasos = `<div class="pasos" aria-hidden="true">${[1,2,3].map(n=>`<span class="${n<=flujo.paso?'on':''}"></span>`).join('')}</div>`;
+    let body = '';
+    if (flujo.paso === 1){
+      const resumen = it ? `<div class="resumen">${thumb(it)}<div><b>${esc(it.nombre)}</b><small>Precio de referencia ${montoTxt(it.precio, it.moneda)} · ${otroTxt(it.precio, it.moneda)}</small></div></div>`
+                         : `<div class="resumen">${icoMini(flujo.id === 'libre' ? 'aporte' : 'regalo')}<div><b>${nombreItem(flujo.id)}</b><small>Un regalo en dinero para la luna de miel de ${esc(nomP())}</small></div></div>`;
+      const opciones = it ? `<div class="opciones" role="group" aria-label="Cómo quieren regalar">
+          <button type="button" data-modo="completo" aria-pressed="${flujo.modo==='completo'}"><b>${it.pct > 0 ? 'Completar lo que falta' : 'Regalarlo completo'}</b><small>${montoTxt(flujo.falta, flujo.mon)} · ${otroTxt(flujo.falta, flujo.mon)}</small></button>
+          <button type="button" data-modo="parcial" aria-pressed="${flujo.modo==='parcial'}"><b>Hacer un aporte</b><small>Por el monto que quieran</small></button></div>` : '';
+      const monto = flujo.modo === 'parcial' ? `<div class="campo"><label for="f-monto">Monto</label><div style="display:flex;gap:8px"><select id="f-mon" style="width:auto;min-width:104px" aria-label="Moneda"><option value="ARS" ${flujo.moneda!=='USD'?'selected':''}>Pesos</option><option value="USD" ${flujo.moneda==='USD'?'selected':''}>Dólares</option></select><input id="f-monto" inputmode="decimal" placeholder="${flujo.moneda==='USD'?'Ej: 50':'Ej: 50000'}" value="${esc(flujo.monto)}"></div><span class="ayuda">Sin mínimo ni máximo.</span></div>` : '';
+      const para = flujo.id === 'otra' ? `<div class="campo"><label for="f-para">¿Para qué es?</label><input id="f-para" maxlength="120" placeholder="Ej: para un paseo en globo" value="${esc(flujo.para)}"></div>` : '';
+      body = `${resumen}${opciones}${monto}${para}
+        <div class="campo"><label for="f-quien">Su nombre</label><input id="f-quien" maxlength="80" autocomplete="name" placeholder="Ej: Tía Marta" value="${esc(flujo.quien)}"></div>
+        <div class="campo"><label for="f-msj">Mensaje para los novios <span class="small">(opcional)</span></label><textarea id="f-msj" maxlength="500" placeholder="Unas palabras para ${esc(nomP())}">${esc(flujo.msj)}</textarea></div>
+        <div class="campo"><label for="f-tel">Su WhatsApp</label><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Ej: 11 2345 6789" value="${esc(flujo.tel)}"><span class="ayuda">Solo lo ven ${esc(nomP())}, para poder agradecerles.</span></div>
+        ${flujo.err ? `<p class="err" role="alert">${esc(flujo.err)}</p>` : ''}
+        <div class="total"><span>Total</span><div style="text-align:right" id="tot">${totalHtml()}</div></div>
+        <button type="button" class="btn" id="seguir">Continuar</button>
+        <p class="small" style="text-align:center">Al continuar aceptan los <a href="/lista/terminos" target="_blank" rel="noopener">términos y condiciones</a>.</p>`;
+    } else if (flujo.paso === 2){
+      const D = flujo.datos;
+      const ops = [['ARS','Transferir en pesos']].concat(D.usdCuenta ? [['USD','Transferir en dólares']] : []).concat(D.mp ? [['MP','Pagar con tarjeta']] : []);
+      if (!ops.some(o => o[0] === flujo.moneda)) flujo.moneda = 'ARS';
+      const selector = ops.length > 1 ? `<div class="monedas" style="grid-template-columns:repeat(${ops.length},minmax(0,1fr))" role="group" aria-label="Cómo quieren pagar">${ops.map(([k,t]) => `<button type="button" data-mon="${k}" aria-pressed="${flujo.moneda===k}">${t}</button>`).join('')}</div>` : '';
+      if (flujo.moneda === 'MP') {
+        body = selector + `<div style="text-align:center"><p class="caps">Monto a pagar</p><p class="monto-grande" style="margin-top:6px">$${D.ars.toLocaleString('es-AR')}</p><p class="small" style="margin-top:4px">${usdf(D.usd)} al dólar oficial de $${(D.cotiz || COTIZ).toLocaleString('es-AR')}</p></div>
+          <p style="text-align:center;font-size:14.5px">Se abre Mercado Pago, en la cuenta de ${esc(nomP())}. Ingresen el monto de arriba y paguen con tarjeta.</p>
+          <a class="btn" target="_blank" rel="noopener" href="${esc(D.mp)}">Pagar con Mercado Pago</a>
+          <p class="aviso">Su regalo ya quedó anotado y ${esc(nomP())} lo confirman cuando les llega el pago.</p>
+          <button type="button" class="btn btn-o" id="listo">Listo, ya pagué</button>`;
+      } else {
+        const c = flujo.moneda === 'USD' ? D.usdCuenta : D.pesos;
+        body = selector + `<div style="text-align:center"><p class="caps">Monto a transferir</p><p class="monto-grande" style="margin-top:6px">${flujo.moneda === 'USD' ? usdf(D.usd) : '$' + D.ars.toLocaleString('es-AR')}</p>${flujo.moneda==='ARS'?`<p class="small" style="margin-top:4px">${usdf(D.usd)} al dólar oficial de $${(D.cotiz || COTIZ).toLocaleString('es-AR')}</p>`:''}</div>
+          <dl class="datos">
+            <div class="dato"><div><dt>Titular</dt><dd>${esc(c.titular)}</dd></div></div>
+            <div class="dato"><div><dt>Alias</dt><dd>${esc(c.alias)}</dd></div><button type="button" class="copiar" data-copiar="${esc(c.alias)}">Copiar</button></div>
+            <div class="dato"><div><dt>CBU / CVU</dt><dd>${esc(c.cbu)}</dd></div><button type="button" class="copiar" data-copiar="${esc(c.cbu)}">Copiar</button></div>
+            ${c.banco ? `<div class="dato"><div><dt>Banco</dt><dd>${esc(c.banco)}</dd></div></div>` : ''}
+          </dl>
+          <p class="aviso">${flujo.moneda==='USD' ? 'Cuenta en dólares: transfieran desde una cuenta en dólares.' : 'Cuenta en pesos: transfieran desde una cuenta en pesos.'} Su regalo ya quedó anotado y ${esc(nomP())} lo confirman cuando les llega.</p>
+          <button type="button" class="btn" id="listo">Listo, ya transferí</button>`;
+      }
+    } else {
+      body = `<div style="display:flex;flex-direction:column;gap:14px;text-align:center;padding-block:8px">
+        <div class="ok-ic">${ico.ok}</div>${orn}
+        <p style="font-family:var(--display);font-size:24px;font-style:italic">“${esc(flujo.datos.graciasPantalla || P.lista.graciasPantalla || '')}”</p>
+        <p style="font-family:var(--display);font-size:20px">${esc(P.lista.a)} &amp; ${esc(P.lista.b)}</p>
+        <p class="small">Su regalo quedó anotado. Cuando ${esc(nomP())} lo vean en su cuenta, lo confirman y les escriben para agradecerles.</p>
+        <button type="button" class="btn btn-o" id="cerrar2">Volver a la lista</button></div>`;
+    }
+    r.innerHTML = `<div class="ov" id="ov"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-t">
+      <div class="m-head"><h3 id="m-t">${titulo}</h3><button type="button" class="x" id="cerrar" aria-label="Cerrar">${ico.x}</button></div>${pasos}${body}</div></div>`;
+    const leer = () => { ['quien','msj','tel','monto','para'].forEach(k => { const el = $('#f-'+k); if (el) flujo[k] = el.value; }); const m = $('#f-mon'); if (m) flujo.moneda = m.value; };
+    $('#cerrar').onclick = cerrarModal;
+    $('#ov').addEventListener('click', e => { if (e.target.id === 'ov') cerrarModal(); });
+    $$('[data-modo]', r).forEach(b => b.onclick = () => { leer(); flujo.modo = b.dataset.modo; renderModal(); if (flujo.modo === 'parcial') $('#f-monto').focus(); });
+    const fm = $('#f-mon'); if (fm) fm.onchange = () => { leer(); renderModal(); };
+    const fmon = $('#f-monto'); if (fmon) fmon.oninput = () => { flujo.monto = fmon.value; $('#tot').innerHTML = totalHtml(); };
+    const seguir = $('#seguir');
+    if (seguir) seguir.onclick = async () => {
+      leer();
+      if (!flujo.quien.trim()) { flujo.err = 'Escriban su nombre para que los novios sepan quién les regaló.'; renderModal(); $('#f-quien').focus(); return; }
+      if (String(flujo.tel).replace(/\D/g, '').length < 8) { flujo.err = 'Escriban su WhatsApp con código de área (ej: 11 2345 6789).'; renderModal(); $('#f-tel').focus(); return; }
+      if (!(totalUsd() > 0)) { flujo.err = 'Escriban el monto que quieren regalar.'; renderModal(); $('#f-monto')?.focus(); return; }
+      flujo.err = '';
+      ocupado(seguir, true);
+      const res = await apiPost({ accion:'regalar', slug: P.lista.slug, item: flujo.id, modo: flujo.modo, monto: flujo.monto, moneda: flujo.moneda, quien: flujo.quien, msj: flujo.msj, tel: flujo.tel, para: flujo.para });
+      if (!res.ok) { flujo.err = msjError(res); ocupado(seguir, false); renderModal(); return; }
+      flujo.datos = res; flujo.paso = 2; renderModal();
+      px('AddToCart', { content_name: nombreItem(flujo.id), value: res.usd, currency: 'USD' });
+      apiGet({ accion:'publica', slug: P.lista.slug }).then(x => { if (x.ok) { P = x; renderPublica(); } });
+    };
+    $$('[data-mon]', r).forEach(b => b.onclick = () => { flujo.moneda = b.dataset.mon; renderModal(); apiPost({ accion:'cambiarMoneda', slug: P.lista.slug, id: flujo.datos.id, k: flujo.datos.k, moneda: flujo.moneda }); });
+    $$('[data-copiar]', r).forEach(b => b.onclick = () => copiar(b.dataset.copiar, b));
+    const listo = $('#listo'); if (listo) listo.onclick = () => { flujo.paso = 3; renderModal(); };
+    const c2 = $('#cerrar2'); if (c2) c2.onclick = cerrarModal;
+  }
+  function cerrarModal(){ flujo = null; renderModal(); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && flujo) cerrarModal(); });
+
+  // ============ INGRESAR (novios) ============
+  function vistaIngresar(err){
+    document.title = 'Ingresar a su lista · Viajarte';
+    app.innerHTML = `<div class="marca"><a class="logo" href="/">Viaj<em>arte</em></a></div><div class="wrap"><form class="login" id="ing" novalidate>
+      <p class="caps">Lista de regalos</p><h1 style="font-size:44px">Ingresar a su lista</h1>${orn}
+      <p class="small">Escriban sus nombres como aparecen en su lista, o peguen el link que les mandamos.</p>
+      <div class="campo" style="text-align:left"><label for="ing-n">Sus nombres o su link</label><input id="ing-n" placeholder="Ej: Lucas y Anto" autocomplete="off"></div>
+      <p class="err" id="ing-err" role="alert">${err ? esc(err) : ''}</p>
+      <button class="btn" type="submit">Continuar</button>
+      <p class="small">¿No lo encuentran? <a href="https://wa.me/${WA}?text=${encodeURIComponent('¡Hola Viajarte! No encontramos el link de nuestra lista de regalos.')}" target="_blank" rel="noopener">Escríbannos por WhatsApp</a>.</p>
+    </form></div>`;
+    extra.innerHTML = pie();
+    $('#ing-n').focus();
+    $('#ing').onsubmit = async e => {
+      e.preventDefault();
+      const v = $('#ing-n').value.trim(); if (!v) return;
+      const m = /\/lista\/([a-z0-9-]+)/.exec(v);
+      const slug = m ? m[1] : slugDe(v);
+      const btn = $('#ing button[type=submit]'); ocupado(btn, true);
+      const r = await apiGet({ accion:'existe', slug });
+      ocupado(btn, false);
+      if (r.existe) { const destino = '/lista/' + r.slug + '/novios'; window.__IR__ ? window.__IR__(destino) : (location.href = destino); }
+      else $('#ing-err').textContent = r.error === 'red' ? MENSAJES.red : 'No encontramos esa lista. Revisen cómo están escritos los nombres o el link que les mandamos.';
+    };
+  }
+
+  // ============ PANEL DE LOS NOVIOS ============
+  let N = null, tokN = null, slugN = '', tabN = 'regalos', filtro = 'todos', agrAbierto = null, editando = false, propioEdit = null, revisoLista = false, nuevosIds = new Set();
+  async function vistaNovios(slug){
+    slugN = slug; tokN = recuperar('vj_nov_' + slug);
+    document.title = 'Panel de los novios · Viajarte';
+    if (!tokN) return loginNovios();
+    cargando('Cargando su panel…');
+    const r = await apiPost({ accion:'panel', token: tokN });
+    if (!r.ok && r.error === 'bloqueada') return pausada();
+    if (!r.ok) { guardar('vj_nov_' + slug, null); tokN = null; return loginNovios(r.error === 'sesion' ? MENSAJES.sesion : (r.error === 'red' ? MENSAJES.red : '')); }
+    nuevosIds = new Set(r.regalos.filter(x => x.nuevo).map(x => x.id));
+    setN(r); renderNovios();
+  }
+  function setN(r){ N = r; COTIZ = r.cotiz || COTIZ; COTIZ_FECHA = r.cotizFecha || ''; }
+  async function accionN(d, okMsg){
+    const r = await apiPost(Object.assign({ token: tokN }, d));
+    if (!r.ok) { if (r.error === 'bloqueada') { pausada(); return false; } if (r.error === 'sesion') { guardar('vj_nov_' + slugN, null); return loginNovios(MENSAJES.sesion); } toast(msjError(r)); return false; }
+    setN(r); if (okMsg) toast(okMsg); renderNovios(); return true;
+  }
+  function pausada(){
+    app.innerHTML = `<div class="marca"><a class="logo" href="/">Viaj<em>arte</em></a></div><div class="wrap"><div class="login">${orn}<h1 style="font-size:40px">Su lista está pausada</h1>
+      <p class="small">Por el momento su lista de regalos no está activa. Escríbannos y lo vemos juntos.</p>
+      <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('¡Hola Viajarte! Nuestra lista de regalos (' + slugN + ') está pausada. ¿Nos ayudan?')}">${ico.wa}Escribirle a Viajarte</a></div></div>`;
+    extra.innerHTML = pie();
+  }
+  function loginNovios(err){
+    app.innerHTML = `<div class="marca"><a class="logo" href="/">Viaj<em>arte</em></a></div><div class="wrap"><form class="login" id="login" novalidate>
+      <p class="caps">Panel de los novios</p><h1 style="font-size:40px">Su lista de regalos</h1>${orn}
+      <p class="small">Ingresen el PIN de 4 números que les mandamos por WhatsApp.</p>
+      <div class="pin-in">${[0,1,2,3].map(i=>`<input id="pin-${i}" inputmode="numeric" maxlength="1" aria-label="Número ${i+1} del PIN" autocomplete="one-time-code">`).join('')}</div>
+      <p class="err" id="pin-err" role="alert">${err ? esc(err) : ''}</p>
+      <button class="btn" type="submit">Entrar</button>
+      <p class="small">¿Se olvidaron el PIN? <a href="https://wa.me/${WA}?text=${encodeURIComponent('¡Hola Viajarte! Nos olvidamos el PIN de nuestra lista de regalos (' + slugN + ').')}" target="_blank" rel="noopener">Pídannoslo por WhatsApp</a>.</p>
+    </form></div>`;
+    extra.innerHTML = pie();
+    const ins = [0,1,2,3].map(i => $('#pin-'+i));
+    ins.forEach((el, i) => {
+      el.addEventListener('input', () => { el.value = el.value.replace(/\D/g,'').slice(-1); if (el.value && i < 3) ins[i+1].focus(); });
+      el.addEventListener('keydown', e => { if (e.key === 'Backspace' && !el.value && i > 0) ins[i-1].focus(); });
+      el.addEventListener('paste', e => { const t = (e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,4); if (t.length) { e.preventDefault(); t.split('').forEach((c,j)=> ins[j].value=c); ins[Math.min(3,t.length)].focus(); } });
+    });
+    ins[0].focus();
+    $('#login').onsubmit = async e => {
+      e.preventDefault();
+      const pin = ins.map(x=>x.value).join(''); if (pin.length < 4) { $('#pin-err').textContent = 'Completen los 4 números.'; return; }
+      const btn = $('#login button[type=submit]'); ocupado(btn, true);
+      const r = await apiPost({ accion:'loginNovios', slug: slugN, pin });
+      if (!r.ok && r.error === 'bloqueada') return pausada();
+      if (!r.ok) { ocupado(btn, false); $('#pin-err').textContent = r.error === 'pin' ? 'Ese PIN no es correcto. Revisen el mensaje que les mandamos por WhatsApp.' : msjError(r); return; }
+      tokN = r.token; guardar('vj_nov_' + slugN, tokN); vistaNovios(slugN);
+    };
+  }
+  const nomN = () => `${N.lista.a} & ${N.lista.b}`;
+  const linkLista = () => ORIGEN + '/lista/' + N.lista.slug;
+  function renderNovios(){ (!N.lista.configurado || editando) ? renderPagina(!N.lista.configurado) : renderPanel(); }
+  function renderPagina(primera){
+    const L = N.lista;
+    app.innerHTML = `<div class="wrap angosto"><div class="p-top"><p class="caps">${primera ? 'Primer ingreso' : 'Su página'}</p><h1>${primera ? 'Armen su <em>página</em>' : 'Editar su <em>página</em>'}</h1>${orn}
+      ${primera ? '<p class="small" style="max-width:52ch">Paso 1 de 3: completen estos datos. Después revisan su lista y la publican cuando quieran.</p>' : ''}</div>
+      <form id="pag" class="tab" novalidate>
+        <fieldset><legend>Ustedes</legend>
+          <div class="dos"><div class="campo"><label for="s-a">Nombre</label><input id="s-a" maxlength="40" value="${esc(L.a)}"></div><div class="campo"><label for="s-b">Nombre</label><input id="s-b" maxlength="40" value="${esc(L.b)}"></div></div>
+          <div class="campo"><label for="s-f">Fecha de casamiento</label><input id="s-f" type="date" value="${esc(L.fecha)}"><span class="ayuda">La lista cierra sola 30 días después.</span></div>
+          <div class="campo"><span class="lbl">Foto de ustedes</span><div class="foto-prev"><img id="s-prev" src="${esc(L.foto || '/assets/img/g-anillos.jpg')}" alt=""><div class="campo" style="flex:1"><label for="s-foto" class="small">${L.foto ? 'Cambiar la foto' : 'Elegir una foto'}</label><input id="s-foto" type="file" accept="image/*"></div></div></div>
+          <div class="campo"><label for="s-msj">Mensaje para sus invitados <span class="small">(opcional)</span></label><textarea id="s-msj" maxlength="600" placeholder="Ej: Gracias por acompañarnos. Si quieren hacernos un regalo, nos encantaría que sea parte de nuestra luna de miel.">${esc(L.mensaje)}</textarea></div>
+        </fieldset>
+        <fieldset><legend>Cuenta en pesos</legend><div class="dos">
+          <div class="campo"><label for="p-t">Titular</label><input id="p-t" maxlength="80" value="${esc(L.pesos.titular)}" placeholder="Nombre y apellido"></div>
+          <div class="campo"><label for="p-b">Banco o billetera</label><input id="p-b" maxlength="60" value="${esc(L.pesos.banco)}" placeholder="Ej: Banco Galicia"></div>
+          <div class="campo"><label for="p-a">Alias</label><input id="p-a" maxlength="60" value="${esc(L.pesos.alias)}" placeholder="Ej: LUCAS.ANTO.VIAJE"></div>
+          <div class="campo"><label for="p-c">CBU o CVU</label><input id="p-c" maxlength="30" inputmode="numeric" value="${esc(L.pesos.cbu)}" placeholder="22 números"></div></div></fieldset>
+        <fieldset><legend>Cuenta en dólares <span class="small" style="font-family:var(--body)">(opcional)</span></legend><div class="dos">
+          <div class="campo"><label for="u-t">Titular</label><input id="u-t" maxlength="80" value="${esc(L.usd.titular)}"></div>
+          <div class="campo"><label for="u-b">Banco</label><input id="u-b" maxlength="60" value="${esc(L.usd.banco)}"></div>
+          <div class="campo"><label for="u-a">Alias</label><input id="u-a" maxlength="60" value="${esc(L.usd.alias)}"></div>
+          <div class="campo"><label for="u-c">CBU</label><input id="u-c" maxlength="30" inputmode="numeric" value="${esc(L.usd.cbu)}"></div></div></fieldset>
+        <fieldset><legend>Pago con tarjeta <span class="small" style="font-family:var(--body)">(opcional)</span></legend>
+          <div class="campo"><label for="m-link">Link de pago de Mercado Pago</label><input id="m-link" inputmode="url" maxlength="300" value="${esc(L.mp)}" placeholder="https://link.mercadopago.com.ar/..."><span class="ayuda">Si lo cargan, sus invitados ven la opción “Pagar con tarjeta”. El pago va a su cuenta de Mercado Pago, que les cobra su comisión a ustedes. Conviene un link donde quien paga elija el monto.</span></div></fieldset>
+        ${primera ? `<label class="check"><input type="checkbox" id="s-ok"> <span>Leímos y aceptamos los <a href="/lista/terminos" target="_blank" rel="noopener">términos y condiciones</a> de la lista de regalos.</span></label>` : ''}
+        <p id="s-err" class="err" role="alert"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+          <button type="submit" class="btn">${primera ? 'Guardar y seguir' : 'Guardar cambios'}</button>
+          ${primera ? '' : '<button type="button" class="btn btn-q" id="s-cancel">Cancelar</button>'}
+        </div>
+        <p class="small" style="text-align:center">Solo ustedes pueden ver y cambiar sus datos bancarios. Viajarte no recibe el dinero de los regalos.</p>
+      </form></div>`;
+    extra.innerHTML = pie();
+    let foto = '';
+    $('#s-foto').onchange = async e => { try { foto = await comprimir(e.target.files[0], 1400); $('#s-prev').src = foto; } catch(x){ toast(MENSAJES['foto-invalida']); } };
+    const cancel = $('#s-cancel'); if (cancel) cancel.onclick = () => { editando = false; renderNovios(); };
+    $('#pag').onsubmit = async e => {
+      e.preventDefault();
+      const v = id => $('#'+id).value.trim();
+      if (!v('s-a') || !v('s-b') || !v('s-f') || !v('p-t') || !v('p-a') || !v('p-c')) { $('#s-err').textContent = 'Completen sus nombres, la fecha de casamiento y los datos de la cuenta en pesos.'; return; }
+      if (primera && !$('#s-ok').checked) { $('#s-err').textContent = MENSAJES.terminos; return; }
+      if (v('m-link') && !/^https:\/\//.test(v('m-link'))) { $('#s-err').textContent = MENSAJES.mp; return; }
+      const btn = $('#pag button[type=submit]'); ocupado(btn, true);
+      const r = await apiPost({ accion:'guardarPagina', token: tokN, aceptoTerminos: primera ? true : undefined, a: v('s-a'), b: v('s-b'), fecha: v('s-f'), mensaje: v('s-msj'), foto,
+        pesos_titular: v('p-t'), pesos_banco: v('p-b'), pesos_alias: v('p-a'), pesos_cbu: v('p-c'), usd_titular: v('u-t'), usd_banco: v('u-b'), usd_alias: v('u-a'), usd_cbu: v('u-c'), mp: v('m-link') });
+      if (!r.ok) { ocupado(btn, false); if (r.error === 'sesion') return loginNovios(MENSAJES.sesion); $('#s-err').textContent = msjError(r); return; }
+      setN(r); editando = false; toast(primera ? 'Guardado. Ahora revisen su lista y publíquenla' : 'Cambios guardados'); renderNovios(); window.scrollTo(0,0);
+    };
+  }
+  const textoGracias = g => (N.lista.gracias || '').replace(/\{invitado\}/g, g.quien).replace(/\{regalo\}/g, g.nombreItem).replace(/\{novios\}/g, nomN());
+  const textosCompartir = () => { const link = linkLista(); return [
+    `¡Hola! Estamos muy felices de compartir este día con ustedes. Su presencia es el mejor regalo, pero si quieren hacernos uno, armamos una lista para nuestra luna de miel: ${link}\n${nomN()}`,
+    `Para quienes nos preguntaron qué regalarnos: estamos juntando para nuestra luna de miel en ${N.lista.destino.replace(/ · /g, ' y ')}. Acá está la lista, con lo que tenemos planeado: ${link} ¡Gracias!`,
+    `¡Gracias por acompañarnos! Si quieren sumarse a nuestra luna de miel, acá pueden regalarnos una experiencia del viaje o hacer un aporte: ${link}`
+  ]; };
+  function qrCanvas(texto, tam){
+    const q = qrcode(0, 'M'); q.addData(texto); q.make();
+    const n = q.getModuleCount(), m = 4, t = n + m * 2, px = Math.ceil((tam || 528) / t), cv = document.createElement('canvas');
+    cv.width = cv.height = t * px; const cx = cv.getContext('2d');
+    cx.fillStyle = '#FFFFFF'; cx.fillRect(0, 0, cv.width, cv.height); cx.fillStyle = '#2A1A1F';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) cx.fillRect((c + m) * px, (r + m) * px, px, px);
+    return cv;
+  }
+  const waCompartir = () => `https://wa.me/?text=${encodeURIComponent(textosCompartir()[0])}`;
+  function filaItem(it, L){
+    const pct = it.precio ? Math.min(100, Math.round(it.juntado / it.precio * 100)) : 0;
+    let marca = '';
+    if (it.tipo === 'pagado') marca = `<span class="pill conf">${ico.check}Reservado con Viajarte</span>`;
+    else if (it.tipo === 'sugerencia') marca = `<span class="pill sug">Sugerencia de Viajarte</span><a class="linkbtn" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('¡Hola Viajarte! Somos ' + nomN() + '. Queremos reservar: ' + it.nombre)}">Reservar con Viajarte</a>${it.aportes || L.cerrada ? '' : `<button type="button" class="linkbtn" style="color:var(--muted)" data-quitar="${esc(it.id)}">Quitar</button>`}`;
+    else marca = `<span class="pill sug">Agregado por ustedes</span>${L.cerrada ? '' : `<button type="button" class="linkbtn" data-editp="${esc(it.id)}">Editar</button>${it.aportes ? '' : `<button type="button" class="linkbtn" style="color:var(--muted)" data-quitar="${esc(it.id)}">Quitar</button>`}`}`;
+    return `<div class="item">${thumb(it)}<b>${esc(it.nombre)}</b><span class="meta">${montoTxt(it.juntado, it.moneda)} de ${montoTxt(it.precio, it.moneda)} · ${pct}%</span><div class="barra" aria-hidden="true"><i style="width:${pct}%"></i></div><div class="acc" style="grid-column:1/-1">${marca}</div></div>`;
+  }
+  function formPropio(){
+    const it = propioEdit && propioEdit !== 'nuevo' ? N.items.find(i => i.id === propioEdit) : {};
+    return `<form id="pf" class="caja suave"><h3 style="font-size:24px">${it.id ? 'Editar regalo' : 'Agregar un regalo'}</h3>
+      <div class="dos"><div class="campo"><label for="pf-c">¿Para qué es?</label><select id="pf-c"><option value="viaje" ${it.categoria !== 'casa' ? 'selected' : ''}>Para el viaje</option><option value="casa" ${it.categoria === 'casa' ? 'selected' : ''}>Para la casa</option></select></div>
+      <div class="campo"><label for="pf-n">Nombre del regalo</label><input id="pf-n" maxlength="80" value="${esc(it.nombre || '')}" placeholder="Ej: Sillón para el living"></div></div>
+      <div class="campo"><label for="pf-d">Descripción breve <span class="small">(opcional)</span></label><input id="pf-d" maxlength="120" value="${esc(it.desc || '')}"></div>
+      <div class="dos"><div class="campo"><label for="pf-p">Precio</label><div style="display:flex;gap:8px"><select id="pf-m" style="width:auto;min-width:104px" aria-label="Moneda"><option value="ARS" ${it.moneda === 'ARS' ? 'selected' : ''}>Pesos</option><option value="USD" ${it.moneda === 'USD' ? 'selected' : ''}>Dólares</option></select><input id="pf-p" inputmode="decimal" value="${it.precio || ''}" placeholder="Ej: 350000"></div></div>
+      <div class="campo"><span class="lbl">Foto <span class="small">(opcional)</span></span><div class="foto-prev"><img id="pf-prev" src="${esc(fotoItem(it.id ? it : { nombre: '', categoria: 'casa' }))}" alt=""><input id="pf-f" type="file" accept="image/*" aria-label="Elegir foto"></div><span class="ayuda">Si no suben una, usamos una foto linda según el tipo de regalo.</span></div></div>
+      <p class="err" id="pf-err" role="alert"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm" type="submit">${it.id ? 'Guardar' : 'Agregar a mi lista'}</button><button class="btn btn-q btn-sm" type="button" id="pf-x">Cancelar</button></div></form>`;
+  }
+  function renderPanel(){
+    const L = N.lista;
+    const conf = N.regalos.filter(r => r.estado === 'confirmado' || r.estado === 'agradecido');
+    const pend = N.regalos.filter(r => r.estado === 'pendiente' || r.estado === 'liberado');
+    const sum = a => a.reduce((s, r) => s + r.usd, 0);
+    const esNuevo = r => nuevosIds.has(r.id);
+    let contenido = '';
+    if (tabN === 'regalos') {
+      const lista = N.regalos.filter(r => filtro === 'todos' || (filtro === 'pend' ? pend.includes(r) : conf.includes(r)));
+      const filas = lista.map(r => {
+        const pill = r.estado === 'pendiente' ? '<span class="pill pend">Por confirmar</span>' : r.estado === 'liberado' ? '<span class="pill pend">Liberado</span>' : r.estado === 'agradecido' ? `<span class="pill agr">${ico.check}Agradecido</span>` : `<span class="pill conf">${ico.check}Confirmado</span>`;
+        let acc = '';
+        if (r.estado === 'pendiente') acc = `<button type="button" class="btn btn-sm" data-conf="${esc(r.id)}">${ico.check}Ya nos llegó</button><span class="nota">Si no lo confirman, se libera el ${iso2(r.libera)}</span>`;
+        else if (r.estado === 'liberado') acc = `<button type="button" class="btn btn-sm" data-conf="${esc(r.id)}">${ico.check}Ya nos llegó</button><span class="nota">Se liberó: pasaron 7 días sin confirmar. Si la transferencia llegó, confírmenlo igual.</span>`;
+        else if (r.estado === 'confirmado') acc = r.tel ? `<button type="button" class="btn btn-o btn-sm" data-abrir-agr="${esc(r.id)}">${ico.wa}Agradecer por WhatsApp</button>` : `<span class="small">Regalo cargado por ustedes.</span><button type="button" class="linkbtn" data-agr2="${esc(r.id)}">Marcar como agradecido</button>`;
+        const tel = r.tel ? (r.tel.length <= 10 ? '549' + r.tel : r.tel) : '';
+        const box = agrAbierto === r.id ? `<div class="agr-box"><label for="agr-txt" style="font-weight:500;font-size:14px">Mensaje para ${esc(r.quien)}</label><textarea id="agr-txt" style="font:inherit;border:1px solid var(--line-2);border-radius:8px;padding:10px;min-height:84px">${esc(textoGracias(r))}</textarea><div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn btn-sm" id="agr-send" target="_blank" rel="noopener" data-tel="${tel}" href="https://wa.me/${tel}?text=${encodeURIComponent(textoGracias(r))}">${ico.wa}Enviar por WhatsApp</a><button type="button" class="btn btn-q btn-sm" id="agr-cancel">Cancelar</button></div></div>` : `<div class="acc">${acc}</div>`;
+        const medio = r.moneda === 'USD' ? 'en dólares' : r.moneda === 'MP' ? 'con tarjeta' : 'en pesos';
+        return `<div class="fila${esNuevo(r) ? ' nueva' : ''}"><div><p class="quien">${esc(r.quien)} ${esNuevo(r) ? '<span class="pill nuevo">Nuevo</span> ' : ''}${pill}</p><p class="que">${esc(r.nombreItem)} · ${dm(r.fecha)} · ${medio}${r.tel ? ' · WhatsApp ' + esc(r.tel) : ''}</p></div>
+          <p class="monto">${usdf(r.usd)}<small>≈ ${pesos(r.ars || r.usd * COTIZ)}</small></p>${r.msj ? `<p class="men">“${esc(r.msj)}”</p>` : ''}${box}</div>`;
+      }).join('') || `<p class="small" style="padding:18px 0;text-align:center">${N.regalos.length ? 'No hay regalos acá.' : L.publicada ? 'Todavía no recibieron regalos. ¡Compartan su lista!' : 'Cuando publiquen su lista y la compartan, acá van a ver cada regalo.'}</p>`;
+      contenido = `<p class="ayuda-tab">Cuando vean una transferencia en su cuenta, toquen “Ya nos llegó”. Después pueden agradecer por WhatsApp con un mensaje que ya viene escrito.</p>
+        <div class="filtros" role="group" aria-label="Filtrar regalos">
+          <button type="button" data-f="todos" aria-pressed="${filtro==='todos'}">Todos (${N.regalos.length})</button>
+          <button type="button" data-f="pend" aria-pressed="${filtro==='pend'}">Por confirmar (${pend.length})</button>
+          <button type="button" data-f="conf" aria-pressed="${filtro==='conf'}">Confirmados (${conf.length})</button></div>
+        <div class="filas">${filas}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:center"><button type="button" class="linkbtn" id="manual">+ Cargar un regalo que les llegó por fuera de la lista</button><button type="button" class="linkbtn" id="excel">Descargar la lista en Excel</button></div><div id="manual-form"></div>`;
+    } else if (tabN === 'lista') {
+      const en = N.items.filter(i => i.lista);
+      const viaje = en.filter(i => i.categoria !== 'casa').map(it => filaItem(it, L)).join('');
+      const casa = en.filter(i => i.categoria === 'casa').map(it => filaItem(it, L)).join('');
+      const sug = N.items.filter(i => !i.lista && i.tipo === 'sugerencia').map(it => `<div class="item">${thumb(it)}<b>${esc(it.nombre)}</b><span class="meta">${esc(it.desc)}</span><span class="meta">Precio de referencia ${montoTxt(it.precio, it.moneda)}</span><div class="acc" style="grid-column:1/-1">${L.cerrada ? '' : `<button type="button" class="btn btn-o btn-sm" data-sumar="${esc(it.id)}">Sumar a mi lista</button>`}</div></div>`).join('');
+      contenido = `<div class="bloque"><h2>Lo que ven sus invitados</h2>
+          <h3 class="sub-t">Para el viaje</h3>${viaje ? `<div class="items">${viaje}</div>` : '<p class="small" style="text-align:center">Todavía no hay regalos para el viaje.</p>'}
+          ${casa ? `<h3 class="sub-t">Para la casa</h3><div class="items">${casa}</div>` : ''}
+          ${L.cerrada ? '' : (propioEdit ? formPropio() : `<div style="text-align:center"><button type="button" class="btn btn-o btn-sm" id="pf-abrir">+ Agregar un regalo: para el viaje o para la casa</button><p class="small" style="margin-top:6px">Por ejemplo un sillón, una cafetera o una noche más de hotel. Ustedes eligen el precio, en pesos o en dólares.</p></div>`)}
+          <p class="small" style="text-align:center">Los precios son de referencia. Los invitados ven qué se regaló, pero no quién ni cuánto.</p></div>
+        <div class="bloque"><h2>Sugerencias de Viajarte</h2>
+          <div class="caja suave"><p style="font-size:14.5px">Ideas para sumar a su lista. Lo que les regalen es para ustedes y lo usan como quieran. Si quieren que se las reservemos, con gusto lo hacemos: escríbannos hasta el <b>${iso2(L.limite)}</b>, 15 días antes del viaje. Las condiciones de pago y cancelación de cada servicio pueden variar, así que consúltennos.</p></div>
+          ${sug ? `<div class="items">${sug}</div>` : '<p class="small" style="text-align:center">No hay sugerencias para sumar.</p>'}
+          <div style="text-align:center"><a class="btn btn-q btn-sm" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('¡Hola Viajarte! Somos ' + nomN() + '. Queremos sumar algo a nuestra lista de regalos.')}">${ico.wa}¿Quieren sumar una excursión? Escríbannos</a></div></div>`;
+    } else {
+      contenido = `<div class="caja"><h2 style="font-size:28px">Su página</h2>
+          <div class="foto-prev"><img src="${esc(L.foto || '/assets/img/g-anillos.jpg')}" alt=""><div><p style="font-family:var(--display);font-size:24px">${esc(nomN())}</p><p class="small">Casamiento ${iso2(L.fecha)} · <a href="${esc(linkLista())}" target="_blank" rel="noopener">Ver como invitado</a></p></div></div>
+          <div class="dos"><div><p class="caps">Cuenta en pesos</p><p><b>${esc(L.pesos.alias)}</b></p><p class="small">${esc(L.pesos.cbu)}${L.pesos.banco ? ' · ' + esc(L.pesos.banco) : ''}</p></div>
+          <div><p class="caps">Cuenta en dólares</p>${L.usd.cbu ? `<p><b>${esc(L.usd.alias)}</b></p><p class="small">${esc(L.usd.cbu)}${L.usd.banco ? ' · ' + esc(L.usd.banco) : ''}</p>` : '<p class="small">No cargaron cuenta en dólares: los invitados ven solo la opción en pesos.</p>'}</div></div>
+          <div><p class="caps">Pago con tarjeta</p><p class="small" style="overflow-wrap:anywhere">${L.mp ? esc(L.mp) : 'No cargaron link de Mercado Pago.'}</p></div>
+          ${L.cerrada ? '' : '<button type="button" class="btn btn-o btn-sm" id="editar" style="align-self:flex-start">Editar foto, textos y datos de cobro</button>'}</div>
+        <div class="caja"><h2 style="font-size:28px">Mensajes de agradecimiento</h2>
+          <div class="campo"><label for="g-pan">Lo que ve cada invitado al terminar su regalo</label><textarea id="g-pan" maxlength="400">${esc(L.graciasPantalla)}</textarea><span class="ayuda">Aparece en pantalla, firmado con sus nombres.</span></div>
+          <div class="campo"><label for="g-txt">Mensaje de WhatsApp para agradecer</label><textarea id="g-txt" maxlength="600">${esc(L.gracias)}</textarea><span class="ayuda">{invitado}, {regalo} y {novios} se completan solos. Antes de enviar cada mensaje lo pueden retocar.</span></div>
+          <button type="button" class="btn btn-q btn-sm" id="g-save" style="align-self:flex-start">Guardar mensajes</button></div>
+        ${L.publicada ? `<div class="caja"><h2 style="font-size:28px">Mensajes para compartir</h2><p class="small">Elijan uno, cópienlo y mándenlo a sus invitados.</p>
+          ${textosCompartir().map((t,i) => `<div class="msg-copia">${esc(t)}</div><button type="button" class="btn btn-q btn-sm" data-tc="${i}" style="align-self:flex-start">Copiar mensaje</button>`).join('')}</div>
+        <div class="caja"><h2 style="font-size:28px">Tarjeta con QR</h2><p class="small">Para sumar a la invitación o poner en las mesas. Escaneándola, sus invitados entran directo a su lista.</p>
+          <div class="tarjeta"><p class="caps">Nuestra luna de miel</p><p class="t-nom">${esc(L.a)} <em>&amp;</em> ${esc(L.b)}</p>${orn}<div id="qr" class="qr" role="img" aria-label="Código QR de la lista"></div><p class="small">Escaneen para ver nuestra lista de regalos</p><p class="small" style="font-size:11.5px">${esc(linkLista().replace(/^https?:\/\//,''))}</p></div>
+          <button type="button" class="btn btn-sm" data-bajarqr style="align-self:flex-start">Descargar tarjeta</button></div>` : ''}
+        <div style="text-align:center"><button type="button" class="linkbtn" id="salir" style="color:var(--muted)">Salir del panel</button></div>`;
+    }
+    const tieneItems = N.items.some(i => i.lista);
+    const guia = L.publicada ? `<div class="estado-ok">
+        <p class="ok-line">${ico.check} Su lista está publicada</p>
+        <p class="small">Ya la pueden ver sus invitados. Compártanla:</p>
+        <div class="compartir-g">
+          <a class="btn" target="_blank" rel="noopener" href="${waCompartir()}">${ico.wa}Enviar por WhatsApp</a>
+          <button type="button" class="btn btn-o" data-bajarqr>Descargar tarjeta con QR</button>
+          <button type="button" class="btn btn-o" id="copiar-link">Copiar link</button>
+        </div>
+        <p class="small link-l">${esc(linkLista().replace(/^https?:\/\//,''))}</p></div>`
+      : `<div class="guia"><p class="caps">Faltan pasos para que sus invitados vean la lista</p>
+        <ol>
+          <li class="hecho"><span class="n">${ico.check}</span><div><b>Completen su página</b><small>Foto, fecha y datos de cobro.</small><button type="button" class="linkbtn" id="g-editar">Editar</button></div></li>
+          <li class="${revisoLista || tabN === 'lista' ? 'hecho' : ''}"><span class="n">${revisoLista || tabN === 'lista' ? ico.check : '2'}</span><div><b>Revisen su lista</b><small>Miren lo que van a ver sus invitados y sumen lo que quieran.</small><span style="display:flex;gap:14px;flex-wrap:wrap"><button type="button" class="linkbtn" data-tab="lista">Ver su lista</button><a class="linkbtn" href="/lista/${esc(L.slug)}?vista=previa" target="_blank" rel="noopener">Ver como invitado</a></span></div></li>
+          <li class="actual"><span class="n">3</span><div><b>Publiquen su lista</b><small>${tieneItems ? 'Recién ahí sus invitados la pueden ver y les aparecen los botones para compartirla.' : 'Primero tiene que haber al menos un regalo en su lista.'}</small><button type="button" class="btn" id="publicar" ${tieneItems ? '' : 'disabled'}>Publicar mi lista</button></div></li>
+        </ol>
+        <p class="no-pub">Todavía no está publicada: si alguien entra al link, ve “la lista todavía no está publicada”.</p></div>`;
+    const nuevos = N.regalos.filter(esNuevo).length;
+    app.innerHTML = `<div class="wrap">
+      <div class="p-top"><p class="caps">Panel de los novios</p><h1>${esc(L.a)} <em>&amp;</em> ${esc(L.b)}</h1>
+        <p class="small">Casamiento ${iso2(L.fecha)} · viaje ${iso2(L.viaje)} · ${L.cerrada ? 'la lista ya cerró' : 'la lista cierra el ' + iso2(sumarDias(L.fecha, 30))}</p>
+        ${guia}
+        ${nuevos ? `<button type="button" class="aviso-nuevos" data-tab="regalos">${ico.ok}<span>${nuevos === 1 ? 'Tienen 1 regalo nuevo' : `Tienen ${nuevos} regalos nuevos`} desde su última visita</span></button>` : ''}
+        <div class="juntado"><span class="caps">Llevan juntado</span><b>${usdf(sum(conf))}</b><span>≈ ${pesos(conf.reduce((s,r)=>s+(r.ars||0),0))} · ${usdf(sum(pend))} por confirmar</span></div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Secciones del panel">
+        <button type="button" role="tab" data-tab="regalos" aria-selected="${tabN==='regalos'}">Regalos recibidos</button>
+        <button type="button" role="tab" data-tab="lista" aria-selected="${tabN==='lista'}">Su lista</button>
+        <button type="button" role="tab" data-tab="pagina" aria-selected="${tabN==='pagina'}">Su página</button>
+      </div>
+      <div class="tab${tabN==='regalos' ? ' angosto' : ''}" style="${tabN==='regalos' ? 'margin-inline:auto' : ''}" role="tabpanel">${contenido}</div>
+    </div>`;
+    extra.innerHTML = pie();
+    const cl = $('#copiar-link'); if (cl) cl.onclick = e => copiar(linkLista(), e.currentTarget);
+    $$('[data-tab]').forEach(b => b.onclick = () => { tabN = b.dataset.tab; if (tabN === 'lista') revisoLista = true; agrAbierto = null; propioEdit = null; renderPanel(); if (b.classList.contains('linkbtn') || b.classList.contains('aviso-nuevos')) $('.tabs').scrollIntoView({ behavior: 'smooth' }); });
+    $$('[data-f]').forEach(b => b.onclick = () => { filtro = b.dataset.f; renderPanel(); });
+    $$('[data-conf]').forEach(b => b.onclick = () => { ocupado(b, true); accionN({ accion:'confirmar', id: b.dataset.conf }, 'Regalo confirmado'); });
+    $$('[data-abrir-agr]').forEach(b => b.onclick = () => { agrAbierto = b.dataset.abrirAgr; renderPanel(); $('#agr-txt').focus(); });
+    $$('[data-agr2]').forEach(b => b.onclick = () => accionN({ accion:'agradecido', id: b.dataset.agr2 }));
+    const at = $('#agr-txt'), as = $('#agr-send');
+    if (at && as) {
+      at.oninput = () => { as.href = `https://wa.me/${as.dataset.tel}?text=${encodeURIComponent(at.value)}`; };
+      as.addEventListener('click', () => { const id = agrAbierto; agrAbierto = null; setTimeout(() => accionN({ accion:'agradecido', id }), 200); });
+      $('#agr-cancel').onclick = () => { agrAbierto = null; renderPanel(); };
+    }
+    const pb = $('#publicar'); if (pb) pb.onclick = async () => { ocupado(pb, true); if (await accionN({ accion:'publicar' }, '¡Su lista está publicada!')) window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    const ge = $('#g-editar'); if (ge) ge.onclick = () => { editando = true; renderNovios(); window.scrollTo(0,0); };
+    $$('[data-sumar]').forEach(b => b.onclick = () => { ocupado(b, true); accionN({ accion:'sumar', item: b.dataset.sumar }, L.publicada ? 'Sumado: ya lo ven sus invitados' : 'Sumado a su lista'); });
+    $$('[data-quitar]').forEach(b => b.onclick = () => accionN({ accion:'quitar', item: b.dataset.quitar }, 'Quitado de la lista'));
+    $$('[data-editp]').forEach(b => b.onclick = () => { propioEdit = b.dataset.editp; renderPanel(); $('#pf').scrollIntoView({ block:'center' }); });
+    const pfa = $('#pf-abrir'); if (pfa) pfa.onclick = () => { propioEdit = 'nuevo'; renderPanel(); $('#pf-n').focus(); };
+    const pf = $('#pf');
+    if (pf) {
+      let foto = '';
+      const prevDef = () => { if (!foto) $('#pf-prev').src = fotoDefecto({ nombre: $('#pf-n').value, categoria: $('#pf-c').value }); };
+      $('#pf-n').oninput = prevDef; $('#pf-c').onchange = prevDef;
+      $('#pf-f').onchange = async e => { try { foto = await comprimir(e.target.files[0], 1400); $('#pf-prev').src = foto; } catch(x){ toast(MENSAJES['foto-invalida']); } };
+      $('#pf-x').onclick = () => { propioEdit = null; renderPanel(); };
+      pf.onsubmit = async e => {
+        e.preventDefault();
+        const nombre = $('#pf-n').value.trim(), precio = numAr($('#pf-p').value);
+        if (!nombre || !(precio > 0)) { $('#pf-err').textContent = 'Completen el nombre y el precio.'; return; }
+        const btn = $('#pf button[type=submit]'); ocupado(btn, true);
+        const ok = await accionN({ accion:'propio', id: propioEdit !== 'nuevo' ? propioEdit : '', categoria: $('#pf-c').value, nombre, desc: $('#pf-d').value.trim(), precio: $('#pf-p').value, moneda: $('#pf-m').value, foto }, propioEdit !== 'nuevo' ? 'Cambios guardados' : 'Regalo agregado a su lista');
+        if (ok) { propioEdit = null; renderPanel(); } else ocupado(btn, false);
+      };
+    }
+    $$('[data-tc]').forEach(b => b.onclick = () => copiar(textosCompartir()[+b.dataset.tc], b));
+    const gs = $('#g-save'); if (gs) gs.onclick = () => accionN({ accion:'gracias', texto: $('#g-txt').value, pantalla: $('#g-pan').value }, 'Mensajes guardados');
+    const ed = $('#editar'); if (ed) ed.onclick = () => { editando = true; renderNovios(); window.scrollTo(0,0); };
+    const sl = $('#salir'); if (sl) sl.onclick = () => { guardar('vj_nov_' + slugN, null); tokN = null; loginNovios(); };
+    const qr = $('#qr'); if (qr && window.qrcode) { try { const cv = qrCanvas(linkLista()); qr.appendChild(cv); } catch(e){} }
+    $$('[data-bajarqr]').forEach(b => b.onclick = bajarTarjeta);
+    const ex = $('#excel'); if (ex) ex.onclick = bajarExcel;
+    const mn = $('#manual'); if (mn) mn.onclick = () => {
+      $('#manual-form').innerHTML = `<form id="mf" class="caja suave">
+        <div class="campo"><label for="m-q">Quién lo regaló</label><input id="m-q" maxlength="80" placeholder="Ej: Compañeros del trabajo"></div>
+        <div class="dos"><div class="campo"><label for="m-i">Regalo</label><select id="m-i"><option value="libre">Aporte libre</option>${N.items.filter(i=>i.lista).map(i=>`<option value="${esc(i.id)}">${esc(i.nombre)}</option>`).join('')}</select></div>
+        <div class="campo"><label for="m-u">Monto en dólares</label><input id="m-u" inputmode="decimal" placeholder="Ej: 100"></div></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn btn-sm" type="submit">Agregar como confirmado</button><button class="btn btn-q btn-sm" type="button" id="mf-c">Cancelar</button></div></form>`;
+      $('#mf-c').onclick = () => $('#manual-form').innerHTML = '';
+      $('#mf').onsubmit = e => { e.preventDefault(); const q = $('#m-q').value.trim(), u = parseFloat($('#m-u').value.replace(',','.')); if (!q || !(u>0)) { toast('Completen quién y el monto'); return; } accionN({ accion:'manual', quien:q, item: $('#m-i').value, usd: u }, 'Regalo agregado'); };
+    };
+  }
+  function descargar(nombre, href){ const a = document.createElement('a'); a.href = href; a.download = nombre; document.body.appendChild(a); a.click(); a.remove(); }
+  function bajarExcel(){
+    const filas = [['Fecha','Invitado','WhatsApp','Regalo','USD','Pesos','Medio','Estado','Mensaje']].concat(N.regalos.map(r => [r.fecha, r.quien, r.tel, r.nombreItem, String(r.usd).replace('.',','), r.ars, r.moneda === 'USD' ? 'Dólares' : r.moneda === 'MP' ? 'Tarjeta' : 'Pesos', r.estado, r.msj]));
+    const csv = '﻿' + filas.map(f => f.map(v => '"' + String(v ?? '').replace(/"/g,'""') + '"').join(';')).join('\r\n');
+    descargar('regalos-' + N.lista.slug + '.csv', URL.createObjectURL(new Blob([csv], { type:'text/csv;charset=utf-8' })));
+  }
+  async function bajarTarjeta(){
+    const L = N.lista, W = 1200, H = 1680, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    try { await document.fonts.load('500 120px "Cormorant Garamond"'); await document.fonts.load('italic 400 120px "Cormorant Garamond"'); await document.fonts.load('500 30px "DM Sans"'); } catch(e){}
+    g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#D9CDBE'; g.lineWidth = 3; g.strokeRect(40, 40, W-80, H-80); g.strokeStyle = '#E9E1D6'; g.lineWidth = 2; g.strokeRect(70, 70, W-140, H-140);
+    g.textAlign = 'center'; g.fillStyle = '#6E6064'; g.font = '500 32px "DM Sans", sans-serif';
+    const espaciado = (t, y, sp) => { const letras = t.split(''); const ancho = letras.reduce((s,l) => s + g.measureText(l).width + sp, -sp); let x = W/2 - ancho/2; g.textAlign = 'left'; letras.forEach(l => { g.fillText(l, x, y); x += g.measureText(l).width + sp; }); g.textAlign = 'center'; };
+    espaciado('NUESTRA LUNA DE MIEL', 230, 10);
+    g.fillStyle = '#2A1A1F'; g.font = '500 130px "Cormorant Garamond", Georgia, serif';
+    const n1 = L.a, n2 = L.b, amp = ' & ';
+    g.font = '500 130px "Cormorant Garamond", Georgia, serif'; const w1 = g.measureText(n1).width, w2 = g.measureText(n2).width;
+    g.font = 'italic 400 110px "Cormorant Garamond", Georgia, serif'; const wa = g.measureText(amp).width;
+    let x = W/2 - (w1 + wa + w2)/2; g.textAlign = 'left';
+    g.font = '500 130px "Cormorant Garamond", Georgia, serif'; g.fillStyle = '#2A1A1F'; g.fillText(n1, x, 410); x += w1;
+    g.font = 'italic 400 110px "Cormorant Garamond", Georgia, serif'; g.fillStyle = '#6B2737'; g.fillText(amp, x, 410); x += wa;
+    g.font = '500 130px "Cormorant Garamond", Georgia, serif'; g.fillStyle = '#2A1A1F'; g.fillText(n2, x, 410); g.textAlign = 'center';
+    if (L.fecha) { g.font = '500 44px "Cormorant Garamond", Georgia, serif'; g.fillStyle = '#2A1A1F'; espaciado(isoPuntos(L.fecha), 500, 14); }
+    g.strokeStyle = '#B8955A'; g.lineWidth = 2; g.beginPath(); g.moveTo(W/2-150, 560); g.lineTo(W/2-25, 560); g.moveTo(W/2+25, 560); g.lineTo(W/2+150, 560); g.stroke();
+    g.save(); g.translate(W/2, 560); g.rotate(Math.PI/4); g.strokeRect(-9, -9, 18, 18); g.restore();
+    try { g.drawImage(qrCanvas(linkLista(), 520), W/2 - 260, 640, 520, 520); } catch(e){}
+    g.fillStyle = '#2A1A1F'; g.font = 'italic 400 54px "Cormorant Garamond", Georgia, serif'; g.fillText('Escaneen para ver nuestra lista de regalos', W/2, 1290);
+    g.fillStyle = '#6E6064'; g.font = '400 30px "DM Sans", sans-serif'; g.fillText(linkLista().replace(/^https?:\/\//,''), W/2, 1360);
+    g.fillStyle = '#6B2737'; g.font = '600 40px "Cormorant Garamond", Georgia, serif'; g.fillText('Viajarte', W/2, 1520);
+    descargar('tarjeta-' + L.slug + '.png', c.toDataURL('image/png'));
+  }
+
+  // ============ PANEL DE VIAJARTE ============
+  let tokA = null, A = null, detalle = null, formItem = null, baseForm = null;
+  async function vistaAdmin(){
+    document.title = 'Viajarte · Listas de regalos';
+    tokA = recuperar('vj_admin');
+    if (!tokA) return loginAdmin();
+    cargando('Cargando listas…');
+    const r = await apiPost({ accion:'admin', token: tokA });
+    if (!r.ok) { guardar('vj_admin', null); return loginAdmin(r.error === 'sesion' ? MENSAJES.sesion : msjError(r)); }
+    A = r; COTIZ = r.cotiz; COTIZ_FECHA = r.cotizFecha; detalle = null; renderAdmin();
+  }
+  function loginAdmin(err){
+    app.innerHTML = `<div class="wrap"><form class="login" id="login" novalidate>
+      <p class="caps">Panel de Viajarte</p><h1 style="font-size:44px">Viaj<em style="color:var(--wine)">arte</em></h1>${orn}
+      <div class="campo" style="text-align:left"><label for="clave">Clave</label><input id="clave" type="password" autocomplete="current-password"></div>
+      <p class="err" id="cl-err" role="alert">${err ? esc(err) : ''}</p>
+      <button class="btn" type="submit">Entrar</button></form></div>`;
+    extra.innerHTML = '';
+    $('#clave').focus();
+    $('#login').onsubmit = async e => {
+      e.preventDefault(); const btn = $('#login button'); ocupado(btn, true);
+      const r = await apiPost({ accion:'loginAdmin', clave: $('#clave').value });
+      if (!r.ok) { ocupado(btn, false); $('#cl-err').textContent = msjError(r); return; }
+      tokA = r.token; guardar('vj_admin', tokA); vistaAdmin();
+    };
+  }
+  async function accionA(d, okMsg){
+    const r = await apiPost(Object.assign({ token: tokA }, d));
+    if (!r.ok) { if (r.error === 'sesion') { guardar('vj_admin', null); loginAdmin(MENSAJES.sesion); return null; } toast(msjError(r)); return null; }
+    if (okMsg) toast(okMsg);
+    return r;
+  }
+  function renderAdmin(){
+    if (detalle) return renderDetalle();
+    const filas = A.listas.map(l => {
+      const estado = pillEstado(l) + (l.ultimoIngreso ? `<br><span class="small">Último ingreso ${fechaHora(l.ultimoIngreso)}</span>` : '');
+      return `<tr><td><b>${esc(l.a)} &amp; ${esc(l.b)}</b><br><span class="small">${esc(l.destino)}</span></td><td>${iso2(l.viaje)}</td><td><b style="font-family:var(--body);font-size:15px;letter-spacing:.15em">${esc(l.pin)}</b></td><td>${estado}</td><td>${usdf(l.confirmado)}</td>
+        <td><div style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" class="btn btn-o btn-sm" data-edit="${esc(l.slug)}">Regalos y datos</button><a class="btn btn-q btn-sm" href="/lista/${esc(l.slug)}" target="_blank" rel="noopener">Ver lista</a>${btnRecordar(l)}</div></td></tr>`;
+    }).join('') || '<tr><td colspan="6" class="small">Todavía no hay listas. Creen la primera con “+ Nueva lista”.</td></tr>';
+    const recs = [];
+    A.listas.filter(l => !l.cerrada).forEach(l => l.recordatorios.forEach(r => { if (r.faltan === null || r.faltan < 0) return; recs.push(`<div class="recordatorio"><span>${esc(l.a)} y ${esc(l.b)} sumaron <b>${esc(r.nombre)}</b> y llevan ${usdf(r.juntado)} de ${usdf(r.precio)}. Pueden reservarlo con ustedes hasta el ${iso2(r.limite)} (faltan ${r.faltan} días): escríbanles para ofrecérselo.</span></div>`); }));
+    app.innerHTML = `<div class="wrap">
+      <div class="p-top"><p class="caps">Panel de Viajarte</p><h1>Listas de <em>regalos</em></h1>${orn}</div>
+      <div class="tab">
+        <div class="stats">
+          <div><b>${A.stats.activas}</b><span>listas publicadas</span></div>
+          <div><b>${A.stats.sumadas}</b><span>sugerencias sumadas por novios</span></div>
+          <div><b>${A.stats.conAportes}</b><span>de esas, con aportes</span></div>
+          <div><b>${A.stats.reservadas}</b><span>reservadas con Viajarte · ${usdf(A.stats.reservadasUsd)}</span></div>
+        </div>
+        <div class="caja suave" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px"><div><p class="caps">Dólar oficial · venta</p><p style="font-family:var(--display);font-size:30px;line-height:1.1">$${COTIZ.toLocaleString('es-AR')}</p>
+          <p class="small">Se toma solo de ${A.cotizFuente === 'DolarApi' ? 'DolarApi (DolarHoy no respondió)' : 'DolarHoy'} y se actualiza cada hora. Última vez: ${fechaHora(COTIZ_FECHA)}. Se aplica a todas las listas.</p></div>
+          <button type="button" class="btn btn-o btn-sm" id="cotiz">Actualizar ahora</button></div>
+        ${recs.length ? `<div class="bloque" style="gap:10px"><h2 style="font-size:28px;text-align:left">Recordatorios</h2>${recs.join('')}</div>` : ''}
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="font-size:32px">Listas</h2><button type="button" class="btn" id="nueva">+ Nueva lista</button></div>
+        <div id="nueva-form"></div>
+        <div class="scroll"><table class="tabla"><thead><tr><th>Novios</th><th>Viaje</th><th>PIN</th><th>Estado</th><th>Confirmado</th><th></th></tr></thead><tbody>${filas}</tbody></table></div>
+        <div class="bloque" style="gap:12px"><h2 style="font-size:28px;text-align:left">Sugerencias base</h2><p class="small">Se cargan solas en cada lista nueva, con este precio. Después lo ajustan en cada lista según el destino. Con precio 0, los novios no la ven hasta que le pongan precio.</p>
+          <div class="items">${A.base.map(it => `<div class="item">${thumb(it)}<b>${esc(it.nombre)}</b><span class="meta">${esc(it.desc)}</span><span class="meta">${it.precio ? usdf(it.precio) : 'Sin precio'}</span><div class="acc" style="grid-column:1/-1"><button type="button" class="linkbtn" data-bedit="${esc(it.id)}">Editar</button><button type="button" class="linkbtn" data-bborrar="${esc(it.id)}">Borrar</button></div></div>`).join('') || '<p class="small">No hay sugerencias base.</p>'}</div>
+          ${baseForm ? formularioItem(baseForm === 'nuevo' ? {} : A.base.find(i => i.id === baseForm) || {}, 'sugerencia', baseForm === 'nuevo' ? 'Agregar sugerencia base' : 'Editar sugerencia base') : '<button type="button" class="btn btn-o btn-sm" id="b-add" style="align-self:flex-start">+ Agregar sugerencia base</button>'}</div>
+        <details class="caja"><summary style="cursor:pointer;font-weight:500">Cambiar la clave de este panel</summary>
+          <form id="clv" style="display:flex;flex-direction:column;gap:10px;margin-top:12px"><div class="dos"><div class="campo"><label for="cl-a">Clave actual</label><input id="cl-a" type="password" autocomplete="current-password"></div><div class="campo"><label for="cl-n">Clave nueva</label><input id="cl-n" type="password" autocomplete="new-password" minlength="6"></div></div>
+          <button class="btn btn-sm" type="submit" style="align-self:flex-start">Cambiar clave</button></form></details>
+        <div style="text-align:center"><button type="button" class="linkbtn" id="salir" style="color:var(--muted)">Salir</button></div>
+      </div></div>`;
+    extra.innerHTML = '';
+    $('#cotiz').onclick = async e => { ocupado(e.currentTarget, true); const r = await accionA({ accion:'cotizacion' }, 'Dólar actualizado'); if (r) { A = r; COTIZ = r.cotiz; COTIZ_FECHA = r.cotizFecha; renderAdmin(); } else ocupado(e.currentTarget, false); };
+    $$('[data-edit]').forEach(b => b.onclick = async () => { ocupado(b, true); const r = await accionA({ accion:'adminLista', slug: b.dataset.edit }); ocupado(b, false); if (r) { detalle = r; formItem = null; renderAdmin(); window.scrollTo(0,0); } });
+    $('#salir').onclick = () => { guardar('vj_admin', null); loginAdmin(); };
+    const ba = $('#b-add'); if (ba) ba.onclick = () => { baseForm = 'nuevo'; renderAdmin(); $('#it-n').focus(); };
+    $$('[data-bedit]').forEach(b => b.onclick = () => { baseForm = b.dataset.bedit; renderAdmin(); $('#itf').scrollIntoView({ block:'center' }); });
+    $$('[data-bborrar]').forEach(b => b.onclick = async () => { if (b.dataset.seguro) { const r = await accionA({ accion:'borrarItem', slug:'_base', id: b.dataset.bborrar }, 'Borrada'); if (r) { A = r; renderAdmin(); } } else { b.dataset.seguro = '1'; b.textContent = '¿Seguro? Tocá de nuevo'; } });
+    conectarFormItem('_base', 'sugerencia', baseForm !== 'nuevo' ? baseForm : '', () => { baseForm = null; renderAdmin(); }, r => { A = r; baseForm = null; renderAdmin(); });
+    $('#clv').onsubmit = async e => { e.preventDefault(); const r = await accionA({ accion:'cambiarClave', actual: $('#cl-a').value, nueva: $('#cl-n').value }, 'Clave cambiada'); if (r) { $('#cl-a').value = ''; $('#cl-n').value = ''; } };
+    $('#nueva').onclick = () => {
+      $('#nueva-form').innerHTML = `<form id="nf" class="caja"><h2 style="font-size:26px">Nueva lista</h2>
+        <div class="dos"><div class="campo"><label for="n-a">Nombre</label><input id="n-a" maxlength="40" placeholder="Ej: Sofía"></div><div class="campo"><label for="n-b">Nombre</label><input id="n-b" maxlength="40" placeholder="Ej: Martín"></div>
+        <div class="campo"><label for="n-v">Fecha del viaje</label><input id="n-v" type="date"></div><div class="campo"><label for="n-d">Destino</label><input id="n-d" maxlength="80" placeholder="Ej: Río de Janeiro · Búzios"></div>
+        <div class="campo"><label for="n-t">WhatsApp de los novios <span class="small">(opcional)</span></label><input id="n-t" type="tel" placeholder="Ej: 11 2345 6789"></div></div>
+        <p class="small">El link se arma con los nombres: ${esc(location.host)}/lista/<b id="n-slug">nombre-y-nombre</b></p>
+        <p class="err" id="n-err" role="alert"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm" type="submit">Crear lista</button><button class="btn btn-q btn-sm" type="button" id="nf-c">Cancelar</button></div></form>`;
+      $('#n-a').focus();
+      const actSlug = () => { $('#n-slug').textContent = slugDe(($('#n-a').value || 'nombre') + ' y ' + ($('#n-b').value || 'nombre')); };
+      $('#n-a').oninput = actSlug; $('#n-b').oninput = actSlug;
+      $('#nf-c').onclick = () => $('#nueva-form').innerHTML = '';
+      $('#nf').onsubmit = async e => {
+        e.preventDefault(); const v = id => $('#'+id).value.trim();
+        if (!v('n-a') || !v('n-b') || !v('n-v') || !v('n-d')) { $('#n-err').textContent = 'Completen los nombres, la fecha del viaje y el destino.'; return; }
+        const btn = $('#nf button[type=submit]'); ocupado(btn, true);
+        const r = await accionA({ accion:'crearLista', a: v('n-a'), b: v('n-b'), viaje: v('n-v'), destino: v('n-d'), tel: v('n-t') }, 'Lista creada. Ahora carguen lo que compraron.');
+        ocupado(btn, false);
+        if (r) { detalle = r; formItem = { tipo:'pagado' }; renderAdmin(); window.scrollTo(0,0); }
+      };
+    };
+  }
+  const ESTADOS = { sinEntrar: ['pend', 'Los novios todavía no entraron'], preparacion: ['pend', 'En preparación · sin publicar'], publicada: ['conf', 'Publicada'], bloqueada: ['pend', 'Bloqueada'], cerrada: ['agr', 'Cerrada'] };
+  const pillEstado = l => { const e = ESTADOS[l.estado] || ESTADOS.sinEntrar; return `<span class="pill ${e[0]}">${e[1]}</span>`; };
+  const waNovios = l => l.telNovios ? (l.telNovios.length <= 10 ? '549' + l.telNovios : l.telNovios) : '';
+  const recordatorioTxt = l => l.estado === 'sinEntrar'
+    ? `¡Hola ${l.a} y ${l.b}! ¿Pudieron entrar a su lista de regalos? Les dejamos el link de nuevo: ${ORIGEN}/lista/${l.slug}/novios (PIN: ${l.pin}). Cualquier duda, nos escriben. ¡Viajarte!`
+    : `¡Hola ${l.a} y ${l.b}! Su lista de regalos está casi lista. Para que sus invitados la vean, solo falta tocar “Publicar mi lista” en su panel: ${ORIGEN}/lista/${l.slug}/novios ¡Viajarte!`;
+  const btnRecordar = l => (l.estado === 'sinEntrar' || l.estado === 'preparacion') && l.telNovios ? `<a class="btn btn-q btn-sm" target="_blank" rel="noopener" href="https://wa.me/${waNovios(l)}?text=${encodeURIComponent(recordatorioTxt(l))}">${ico.wa}Recordarles</a>` : '';
+  function formularioItem(it, tipo, titulo){
+    const sug = tipo !== 'pagado';
+    return `<form id="itf" class="caja suave">
+        <h3 style="font-size:24px">${titulo}</h3>
+        <div class="campo"><label for="it-n">Nombre del regalo</label><input id="it-n" maxlength="80" value="${esc(it.nombre || '')}" placeholder="${tipo==='pagado' ? 'Ej: 7 noches en Punta Cana' : 'Ej: Catamarán a Isla Saona'}"></div>
+        <div class="campo"><label for="it-d">Descripción breve</label><input id="it-d" maxlength="120" value="${esc(it.desc || '')}" placeholder="Una línea: qué es y cuándo"></div>
+        <div class="campo" style="max-width:260px"><label for="it-p">Precio de referencia (USD)</label><input id="it-p" inputmode="decimal" value="${it.precio || (sug ? '0' : '')}" placeholder="Ej: 450">${sug ? '<span class="ayuda">Con precio 0 los novios todavía no la ven.</span>' : ''}</div>
+        <div class="campo"><span class="lbl">Foto <span class="small">(opcional)</span></span><div class="foto-prev"><img id="it-prev" src="${esc(fotoItem(it))}" alt=""><input id="it-foto" type="file" accept="image/*" aria-label="Elegir foto"></div><span class="ayuda">Si no suben una, se usa una foto según el nombre (vuelo, noches, cena, barco, buceo, spa, traslado, excursión).</span>${it.foto ? '<label class="check" style="font-size:13.5px"><input type="checkbox" id="it-qf"> Volver a la foto automática</label>' : ''}</div>
+        <p class="err" id="it-err" role="alert"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm" type="submit">${it.id ? 'Guardar' : 'Agregar'}</button><button class="btn btn-q btn-sm" type="button" id="it-c">Cancelar</button></div></form>`;
+  }
+  function conectarFormItem(slug, tipo, id, alCancelar, alGuardar){
+    const itf = $('#itf'); if (!itf) return;
+    let foto = '';
+    const prevDef = () => { if (!foto) $('#it-prev').src = fotoDefecto({ nombre: $('#it-n').value }); };
+    if (!id) $('#it-n').oninput = prevDef;
+    $('#it-foto').onchange = async e => { try { foto = await comprimir(e.target.files[0], 1400); $('#it-prev').src = foto; } catch(x){ toast(MENSAJES['foto-invalida']); } };
+    $('#it-c').onclick = alCancelar;
+    itf.onsubmit = async e => {
+      e.preventDefault();
+      const n = $('#it-n').value.trim(), d = $('#it-d').value.trim(), p = numAr($('#it-p').value);
+      if (!n || (tipo === 'pagado' ? !(p > 0) : p < 0)) { $('#it-err').textContent = 'Completen el nombre y el precio.'; return; }
+      const btn = $('#itf button[type=submit]'); ocupado(btn, true);
+      const r = await accionA({ accion:'guardarItem', slug, id: id || '', tipo, nombre: n, desc: d, precio: p, foto, quitarFoto: !!($('#it-qf') && $('#it-qf').checked) }, id ? 'Cambios guardados' : 'Agregado');
+      if (r) alGuardar(r); else ocupado(btn, false);
+    };
+  }
+  const mensajeNovios = l => `¡Hola ${l.a} y ${l.b}! Ya está lista su página de regalos para la luna de miel.\n\nEntren acá para completar sus datos y publicarla:\n${ORIGEN}/lista/${l.slug}/novios\nPIN: ${l.pin}\n\nCualquier duda, nos escriben. ¡Viajarte!`;
+  function renderDetalle(){
+    const l = detalle.lista;
+    const fila = it => `<div class="item">${thumb(it)}<b>${esc(it.nombre)}</b><span class="meta">${esc(it.desc)}</span><span class="meta">${it.tipo === 'sugerencia' && !it.precio ? '<b style="font-family:var(--body);font-size:13px;color:var(--warn)">Sin precio: los novios todavía no la ven</b>' : montoTxt(it.precio, it.moneda)}${it.tipo==='sugerencia' && it.precio ? (it.lista ? ' · los novios la sumaron' : ' · todavía no la sumaron') : ''}${it.origen === 'sugerencia' ? ' · vendida desde sugerencia' : ''}</span>
+      <div class="acc" style="grid-column:1/-1"><button type="button" class="linkbtn" data-editar-item="${esc(it.id)}">Editar</button>${it.aportes ? `<span class="small">Tiene ${it.aportes} ${it.aportes===1?'aporte':'aportes'}: no se puede borrar</span>` : `<button type="button" class="linkbtn" data-borrar="${esc(it.id)}">Borrar</button>`}${it.tipo==='sugerencia' ? `<button type="button" class="linkbtn" data-pasar="${esc(it.id)}">Ya lo compraron: pasar a reservado</button>` : ''}</div></div>`;
+    const pagados = detalle.items.filter(i => i.tipo === 'pagado').map(fila).join('') || '<p class="small">Todavía no cargaron servicios.</p>';
+    const sugs = detalle.items.filter(i => i.tipo === 'sugerencia').map(fila).join('') || '<p class="small">Todavía no cargaron sugerencias.</p>';
+    const propios = detalle.items.filter(i => i.tipo === 'propio').map(it => `<div class="item">${thumb(it)}<b>${esc(it.nombre)}</b><span class="meta">${it.categoria === 'casa' ? 'Para la casa' : 'Para el viaje'} · ${montoTxt(it.precio, it.moneda)}</span><span class="meta">${esc(it.desc)}</span></div>`).join('');
+    const form = tipo => {
+      if (!formItem || formItem.tipo !== tipo) return `<button type="button" class="btn btn-o btn-sm" data-add="${tipo}" style="align-self:flex-start">+ ${tipo === 'pagado' ? 'Agregar servicio comprado' : 'Agregar sugerencia'}</button>`;
+      const it = formItem.id ? detalle.items.find(i => i.id === formItem.id) : {};
+      return formularioItem(it, tipo, formItem.id ? 'Editar' : tipo === 'pagado' ? 'Agregar servicio comprado' : 'Agregar sugerencia');
+    };
+    app.innerHTML = `<div class="wrap">
+      <div class="p-top"><p class="caps"><button type="button" class="linkbtn" id="volver">← Todas las listas</button></p><h1>${esc(l.a)} <em>&amp;</em> ${esc(l.b)}</h1>
+        <p class="small">${esc(l.destino)} · viaje ${iso2(l.viaje)} · <a href="/lista/${esc(l.slug)}" target="_blank" rel="noopener">Ver lista</a></p>
+        <p style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center">${pillEstado(l)}<span class="small">${l.ultimoIngreso ? 'Último ingreso de los novios: ' + fechaHora(l.ultimoIngreso) : 'Los novios todavía no entraron a su panel'}</span>${btnRecordar(l)}</p></div>
+      <div class="tab">
+        <div class="caja"><h2 style="font-size:28px">Mensaje para los novios</h2><p class="small">Cópienlo y mándenlo por WhatsApp. Con ese link y PIN los novios completan sus datos y publican la lista.</p>
+          <div class="msg-copia">${esc(mensajeNovios(l))}</div>
+          <p class="small">PIN actual: <b style="color:var(--ink);letter-spacing:.15em">${esc(l.pin)}</b> · <button type="button" class="linkbtn" id="nuevo-pin">Generar un PIN nuevo</button> (el anterior deja de funcionar)</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn btn-sm" id="copiar-msg">Copiar mensaje</button>${l.telNovios ? `<a class="btn btn-o btn-sm" target="_blank" rel="noopener" href="https://wa.me/${l.telNovios.length <= 10 ? '549' + l.telNovios : l.telNovios}?text=${encodeURIComponent(mensajeNovios(l))}">${ico.wa}Abrir WhatsApp de los novios</a>` : ''}</div></div>
+        <div class="caja ${l.bloqueada ? '' : 'suave'}"><h2 style="font-size:28px">Estado de la lista</h2>
+          ${l.bloqueada ? `<p><span class="pill pend">Bloqueada</span> Los invitados no pueden regalar y los novios no pueden entrar a su panel. Nada se borró: si la reactivan, vuelve todo como estaba.</p>
+            <button type="button" class="btn btn-sm" id="bloq" style="align-self:flex-start">Reactivar lista</button>`
+          : `<p class="small">Si cancelan y no viajan con Viajarte, pueden bloquearla (se pausa, sin borrar nada) o eliminarla. Si pagan los USD 50 para mantenerla, la dejan activa o la reactivan.</p>
+            <button type="button" class="btn btn-o btn-sm" id="bloq" style="align-self:flex-start">Bloquear lista</button>`}
+          <details><summary style="cursor:pointer;font-size:14px;color:var(--err)">Eliminar lista definitivamente</summary>
+            <form id="del" style="display:flex;flex-direction:column;gap:10px;margin-top:10px"><p class="small">Se borran la lista, sus regalos y los datos de los invitados. No se puede deshacer.</p>
+            <div class="campo" style="max-width:340px"><label for="del-c">Para confirmar, escriban <b>${esc(l.slug)}</b></label><input id="del-c" autocomplete="off"></div>
+            <button class="btn btn-sm" type="submit" style="align-self:flex-start;background:var(--err);border-color:var(--err)">Eliminar lista</button></form></details></div>
+        <details class="caja"><summary style="cursor:pointer;font-weight:500">Editar fecha del viaje, destino o WhatsApp</summary>
+          <form id="edl" style="display:flex;flex-direction:column;gap:10px;margin-top:12px"><div class="dos"><div class="campo"><label for="e-v">Fecha del viaje</label><input id="e-v" type="date" value="${esc(l.viaje)}"></div><div class="campo"><label for="e-d">Destino</label><input id="e-d" maxlength="80" value="${esc(l.destino)}"></div><div class="campo"><label for="e-t">WhatsApp de los novios</label><input id="e-t" type="tel" value="${esc(l.telNovios)}"></div></div>
+          <button class="btn btn-sm" type="submit" style="align-self:flex-start">Guardar</button></form></details>
+        <div class="bloque" style="gap:12px"><h2 style="font-size:28px;text-align:left">Servicios que compraron</h2><p class="small">Aparecen en la lista cuando los novios la publican, con la marca “Reservado con Viajarte”.</p><div class="items">${pagados}</div>${form('pagado')}</div>
+        <div class="bloque" style="gap:12px"><h2 style="font-size:28px;text-align:left">Sugerencias</h2><p class="small">Los novios las ven en su panel (si tienen precio) y deciden si sumarlas.</p><div class="items">${sugs}</div>${form('sugerencia')}</div>
+        ${propios ? `<div class="bloque" style="gap:12px"><h2 style="font-size:28px;text-align:left">Agregados por los novios</h2><div class="items">${propios}</div></div>` : ''}
+      </div></div>`;
+    extra.innerHTML = '';
+    const recargar = r => { if (r) { detalle = r; renderDetalle(); } };
+    $('#volver').onclick = () => vistaAdmin();
+    $('#copiar-msg').onclick = e => copiar(mensajeNovios(l), e.target);
+    $('#bloq').onclick = async e => { ocupado(e.currentTarget, true); recargar(await accionA({ accion:'bloquear', slug: l.slug, bloquear: !l.bloqueada }, l.bloqueada ? 'Lista reactivada' : 'Lista bloqueada')); };
+    $('#del').onsubmit = async e => { e.preventDefault(); if ($('#del-c').value.trim() !== l.slug) { toast('Escriban ' + l.slug + ' para confirmar'); return; } const r = await accionA({ accion:'borrarLista', slug: l.slug, confirmar: l.slug }, 'Lista eliminada'); if (r) { A = r; detalle = null; renderAdmin(); window.scrollTo(0,0); } };
+    $('#nuevo-pin').onclick = async () => recargar(await accionA({ accion:'nuevoPin', slug: l.slug }, 'PIN nuevo generado. Mándenselo a los novios.'));
+    $('#edl').onsubmit = async e => { e.preventDefault(); recargar(await accionA({ accion:'editarLista', slug: l.slug, viaje: $('#e-v').value, destino: $('#e-d').value, tel: $('#e-t').value }, 'Datos guardados')); };
+    $$('[data-add]').forEach(b => b.onclick = () => { formItem = { tipo: b.dataset.add }; renderDetalle(); $('#it-n').focus(); });
+    $$('[data-editar-item]').forEach(b => b.onclick = () => { const it = detalle.items.find(i => i.id === b.dataset.editarItem); formItem = { tipo: it.tipo, id: it.id }; renderDetalle(); $('#itf').scrollIntoView({ block:'center' }); });
+    $$('[data-borrar]').forEach(b => b.onclick = async () => { if (b.dataset.seguro) recargar(await accionA({ accion:'borrarItem', slug: l.slug, id: b.dataset.borrar }, 'Borrado')); else { b.dataset.seguro = '1'; b.textContent = '¿Seguro? Tocá de nuevo para borrar'; } });
+    $$('[data-pasar]').forEach(b => b.onclick = async () => recargar(await accionA({ accion:'pasarReservado', slug: l.slug, id: b.dataset.pasar }, 'Pasado a reservado y publicado')));
+    if (formItem) conectarFormItem(l.slug, formItem.tipo, formItem.id, () => { formItem = null; renderDetalle(); }, r => { formItem = null; recargar(r); });
+  }
+
+  // ============ TÉRMINOS ============
+  function vistaTerminos(){
+    document.title = 'Términos y condiciones · Lista de regalos Viajarte';
+    app.innerHTML = `<div class="marca"><a class="logo" href="/">Viaj<em>arte</em></a></div>
+      <article class="wrap angosto legal">${document.getElementById('tpl-terminos').innerHTML}</article>`;
+    extra.innerHTML = pie();
+  }
+
+  iniciar();
+})();
+
+</script>
+</body>
+</html>

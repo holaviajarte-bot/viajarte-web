@@ -1,0 +1,3 @@
+/admin    /regalos.html  200
+/admin/   /regalos.html  200
+/lista/*  /regalos.html  200

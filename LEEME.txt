@@ -1,0 +1,58 @@
+VIAJARTE - SITIO WEB
+====================
+
+1) DOMINIO
+   Ya está configurado para agenciaviajarte.com.ar.
+
+2) SUBIRLO
+   Subí TODO el contenido de esta carpeta (no la carpeta en sí) a la raíz
+   del hosting:
+     index.html, favicon.ico, site.webmanifest y la carpeta assets/
+
+   - Hosting con panel (Hostinger, DonWeb, etc.): Administrador de archivos
+     -> carpeta public_html -> subir.
+   - Netlify (gratis): app.netlify.com/drop -> arrastrar esta carpeta.
+     Después se conecta el dominio desde "Domain settings".
+
+3) PROBAR (desde el celular)
+   - El formulario abre WhatsApp con la consulta armada.
+   - El botón verde y el pop-up de WhatsApp (aparece a los 6 segundos).
+   - El "Botón de arrepentimiento" del pie abre el correo.
+   - Compartir el link por WhatsApp y ver que aparezca la imagen.
+     (Si no aparece, revisá el paso 1.)
+
+4) BOTÓN DE ARREPENTIMIENTO
+   Cuando llegue un mail con asunto "Botón de arrepentimiento", respondan
+   dentro de las 24 horas con un código de identificación (ej: ARR-001).
+
+Contenido:
+  index.html               el sitio
+  favicon.ico              ícono de la pestaña
+  site.webmanifest         ícono al guardar el sitio en el celular
+  assets/img/              fotos y video
+  assets/icons/            íconos (favicon, iPhone, Android)
+  assets/og-viajarte.jpg   imagen al compartir en redes y WhatsApp
+
+5) CONTENIDO DESDE GOOGLE SHEETS
+   Todo el contenido (textos, fotos, destinos e itinerarios) se lee
+   de la planilla "Viajarte – Web (editar acá)" en Google Drive.
+   Cada pestaña es una página: Inicio, Destinos, Destinos (títulos),
+   Viajeros, Nosotras y Contacto y pie. La pestaña "Cómo usar"
+   explica cómo editar.
+   La planilla tiene que estar compartida como "Cualquier persona
+   con el enlace: Lector". Si no se puede leer, la web muestra el
+   contenido que tenía al momento de subirla.
+   Los cambios se ven al recargar la web: no hace falta volver a
+   subir este zip.
+
+6) LISTA DE REGALOS PARA NOVIOS
+   regalos.html y _redirects son la lista de regalos. No los borren.
+     agenciaviajarte.com.ar/admin                 panel de Viajarte (con clave)
+     agenciaviajarte.com.ar/lista/ingresar        los novios buscan su lista
+     agenciaviajarte.com.ar/lista/NOMBRE/novios   panel de cada pareja (con PIN)
+     agenciaviajarte.com.ar/lista/NOMBRE          página para los invitados
+     agenciaviajarte.com.ar/lista/ejemplo         lista de ejemplo
+   Los datos se guardan en la planilla "Viajarte – Listas de regalos
+   (no editar a mano)" de la cuenta holaviajarte, y las fotos en la
+   carpeta "Viajarte – Fotos de listas de regalos". No las borren ni
+   las editen a mano: todo se maneja desde /admin.
