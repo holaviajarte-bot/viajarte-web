@@ -205,7 +205,11 @@ nav a[aria-current="page"]{color:#6B2737 !important;font-weight:600;text-decorat
 #nosotras .prensa-notas small{display:block;font-size:10.5px;color:#F6DFAE;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
 #nosotras .prensa-notas svg{flex:none;color:#F6DFAE}
 @media (max-width: 600px){#nosotras .prensa{flex-direction:column}#nosotras .prensa-marca{flex-direction:row;align-items:baseline;gap:10px;padding:12px 18px}#nosotras .prensa-marca strong{font-size:28px}}
-#destacados .dest-fila{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#destacados .dest-fila{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:260px 260px;gap:16px}
+#destacados .dest-tile.grande{grid-row:span 2}
+#destacados .dest-tile.ancho{grid-column:span 2}
+#destacados .dest-fila .dest-tile{aspect-ratio:auto}
+#destacados .dest-tile.grande .dest-info strong{font-size:40px}
 #destacados .dest-tile{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:4/3;text-decoration:none;box-shadow:0 8px 24px rgba(42,26,31,0.12)}
 #destacados .dest-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 #destacados .dest-tile:hover img{transform:scale(1.05)}
@@ -216,7 +220,7 @@ nav a[aria-current="page"]{color:#6B2737 !important;font-weight:600;text-decorat
 #destacados .dest-info em{font-style:normal;font-size:12.5px;opacity:.85}
 #destacados a.ver-todos{display:inline-flex;align-items:center;gap:10px;padding:11px 22px;border:1px solid #6B2737;border-radius:999px;color:#6B2737;text-decoration:none;font-weight:500;font-size:15px;transition:background .2s,color .2s}
 #destacados a.ver-todos:hover{background:#6B2737;color:#FFFFF8}
-@media (max-width: 900px){#destacados .dest-fila{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#destacados .dest-info strong{font-size:19px}#destacados .dest-info{left:10px;right:10px;bottom:10px}}
+@media (max-width: 900px){#destacados .dest-fila{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:10px}#destacados .dest-fila .dest-tile{min-height:200px}#destacados .dest-tile.grande{grid-row:auto;grid-column:span 2;min-height:300px}#destacados .dest-tile.grande .dest-info strong{font-size:30px}#destacados .dest-info strong{font-size:19px}#destacados .dest-info{left:10px;right:10px;bottom:10px}}
 #destinos article[data-grupo][hidden]{display:none !important}
 footer .pie-nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 22px}
 footer .pie-nav a{color:#FFFFF8;text-decoration:none;font-size:14px;font-weight:500}
@@ -522,15 +526,10 @@ src="https://www.facebook.com/tr?id=1457643372890743&ev=PageView&noscript=1"
         <a href="#destinos" class="ver-todos">Ver todos los destinos<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
       </div>
       <div class="dest-fila">
-        
-          <a href="#destinos" class="dest-tile"><img src="assets/img/d-buzios.jpg" alt="Pareja abrazada en la proa de un barco frente a una playa de Búzios" style="object-position: center 35%"><span class="dest-info"><small>Brasil</small><strong>Búzios</strong><em>Itinerario a medida</em></span></a>
-        
-          <a href="#destinos" class="dest-tile"><img src="assets/img/d-amalfi.jpg" alt="Pareja frente a Positano, Costa Amalfitana" style="object-position: center 40%"><span class="dest-info"><small>Italia</small><strong>Costa Amalfitana</strong><em>Itinerario a medida</em></span></a>
-        
-          <a href="#destinos" class="dest-tile"><img src="assets/img/d-safari.jpg" alt="Viajera observando una jirafa con binoculares desde un vehículo de safari" style="object-position: 65% center"><span class="dest-info"><small>Kenia y Tanzania</small><strong>Kenia y playas de Zanzíbar</strong><em>10 días · 9 noches</em></span></a>
-        
-          <a href="#destinos" class="dest-tile"><img src="assets/img/d-caribe-pileta.jpg" alt="Pareja en una pileta infinita frente al mar" style="object-position: center 60%"><span class="dest-info"><small>República Dominicana</small><strong>Punta Cana</strong><em>Itinerario a medida</em></span></a>
-        
+          <a href="#destinos" class="dest-tile grande" data-ir="Caribe"><img src="assets/img/d-caribe-pileta.jpg" alt="Pareja en una pileta infinita frente al mar" style="object-position: center 60%"><span class="dest-info"><small data-cuenta="Caribe">Destinos</small><strong>Playas y Caribe</strong><em>Mar turquesa, sol y descanso</em></span></a>
+          <a href="#destinos" class="dest-tile" data-ir="Brasil"><img src="assets/img/d-buzios.jpg" alt="Pareja en la proa de un barco frente a una playa de Búzios" style="object-position: center 35%"><span class="dest-info"><small data-cuenta="Brasil">Destinos</small><strong>Brasil</strong><em>Playas, naturaleza y alegría</em></span></a>
+          <a href="#destinos" class="dest-tile" data-ir="Europa"><img src="assets/img/d-amalfi.jpg" alt="Pareja frente a Positano, Costa Amalfitana" style="object-position: center 40%"><span class="dest-info"><small data-cuenta="Europa">Destinos</small><strong>Europa</strong><em>Ciudades, pueblos y buena mesa</em></span></a>
+          <a href="#destinos" class="dest-tile ancho" data-ir="Exóticos"><img src="assets/img/d-maldivas.jpg" alt="Bungalows sobre el agua en Maldivas" style="object-position: center 55%"><span class="dest-info"><small data-cuenta="Exóticos">Destinos</small><strong>Exóticos</strong><em>África, Maldivas, Dubái y Asia</em></span></a>
       </div>
     </div>
   </section>
@@ -592,7 +591,7 @@ src="https://www.facebook.com/tr?id=1457643372890743&ev=PageView&noscript=1"
       <div data-if="medidaVisible">
       <div id="destinos-grid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start">
         
-          <article data-grupo="Sudamérica" style="position: relative; background: #FFFFFF; border: 1px solid #ECE6D8; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(42,26,31,0.05)">
+          <article data-grupo="Sudamérica" data-region="Brasil" style="position: relative; background: #FFFFFF; border: 1px solid #ECE6D8; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(42,26,31,0.05)">
             <img src="assets/img/g-anillos.jpg" alt="Manos de una pareja con alianzas sobre la arena y el mar en Porto de Galinhas" style="width: 100%; height: 220px; object-fit: cover; object-position: center 55%; display: block">
             <span style="position: absolute; top: 14px; left: 14px; background: rgba(255,255,248,0.94); color: #6B2737; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; line-height: 1.2">Itinerario a medida</span>
             <div style="padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 6px">
@@ -607,7 +606,7 @@ src="https://www.facebook.com/tr?id=1457643372890743&ev=PageView&noscript=1"
             </div>
           </article>
         
-          <article data-grupo="Sudamérica" style="position: relative; background: #FFFFFF; border: 1px solid #ECE6D8; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(42,26,31,0.05)">
+          <article data-grupo="Sudamérica" data-region="Brasil" style="position: relative; background: #FFFFFF; border: 1px solid #ECE6D8; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(42,26,31,0.05)">
             <img src="assets/img/d-pipa.jpg" alt="Pareja en la playa de Pipa, Brasil" style="width: 100%; height: 220px; object-fit: cover; object-position: center 70%; display: block">
             <span style="position: absolute; top: 14px; left: 14px; background: rgba(255,255,248,0.94); color: #6B2737; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; line-height: 1.2">Itinerario a medida</span>
             <div style="padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 6px">
@@ -622,7 +621,7 @@ src="https://www.facebook.com/tr?id=1457643372890743&ev=PageView&noscript=1"
             </div>
           </article>
         
-          <article data-grupo="Sudamérica" style="position: relative; background: #FFFFFF; border: 1px solid #ECE6D8; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(42,26,31,0.05)">
+          <article data-grupo="Sudamérica" data-region="Brasil" style="position: relative; background: #FFFFFF; border: 1px solid #ECE6D8; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(42,26,31,0.05)">
             <img src="assets/img/d-rio-ilha.jpg" alt="Pareja en lancha en Ilha Grande" style="width: 100%; height: 220px; object-fit: cover; object-position: center 55%; display: block">
             <span style="position: absolute; top: 14px; left: 14px; background: rgba(255,255,248,0.94); color: #6B2737; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; line-height: 1.2">Itinerario a medida</span>
             <div style="padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 6px">
@@ -637,7 +636,7 @@ src="https://www.facebook.com/tr?id=1457643372890743&ev=PageView&noscript=1"
             </div>
           </article>
         
-          <article data-grupo="Sudamérica" style="position: relative; background: #FFFFFF; border: 1px solid #ECE6D8; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(42,26,31,0.05)">
+          <article data-grupo="Sudamérica" data-region="Brasil" style="position: relative; background: #FFFFFF; border: 1px solid #ECE6D8; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(42,26,31,0.05)">
             <img src="assets/img/d-buzios.jpg" alt="Pareja abrazada en la proa de un barco frente a una playa de Búzios" style="width: 100%; height: 220px; object-fit: cover; object-position: center 35%; display: block">
             <span style="position: absolute; top: 14px; left: 14px; background: rgba(255,255,248,0.94); color: #6B2737; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; line-height: 1.2">Itinerario a medida</span>
             <div style="padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 6px">
@@ -1310,10 +1309,11 @@ src="https://www.facebook.com/tr?id=1457643372890743&ev=PageView&noscript=1"
             <div class="grupos">
             <fieldset class="grupo"><legend>¿Cuántos días? *</legend><div class="chips"><button type="button" class="chip" data-on-click="durA" aria-pressed="false" data-bind-aria-pressed="pDurA">7 a 10 días</button><button type="button" class="chip" data-on-click="durB" aria-pressed="false" data-bind-aria-pressed="pDurB">11 a 15 días</button><button type="button" class="chip" data-on-click="durC" aria-pressed="false" data-bind-aria-pressed="pDurC">Más de 15</button><button type="button" class="chip" data-on-click="durD" aria-pressed="false" data-bind-aria-pressed="pDurD">No sabemos</button></div></fieldset>
             <fieldset class="grupo"><legend>¿Qué tienen ganas de vivir? *</legend><div class="chips"><button type="button" class="chip" data-on-click="estPlaya" aria-pressed="false" data-bind-aria-pressed="pPlaya">Playa</button><button type="button" class="chip" data-on-click="estCiudad" aria-pressed="false" data-bind-aria-pressed="pCiudad">Ciudades</button><button type="button" class="chip" data-on-click="estSafari" aria-pressed="false" data-bind-aria-pressed="pSafari">Safari</button><button type="button" class="chip" data-on-click="estMontana" aria-pressed="false" data-bind-aria-pressed="pMontana">Montaña</button><button type="button" class="chip" data-on-click="estCultura" aria-pressed="false" data-bind-aria-pressed="pCultura">Cultura</button></div></fieldset>
+            <fieldset class="grupo"><legend>Presupuesto aproximado por pareja *</legend><div class="chips"><button type="button" class="chip" data-on-click="presA" aria-pressed="false" data-bind-aria-pressed="pPresA">Hasta USD 3.000</button><button type="button" class="chip" data-on-click="presB" aria-pressed="false" data-bind-aria-pressed="pPresB">USD 3.000 a 5.000</button><button type="button" class="chip" data-on-click="presC" aria-pressed="false" data-bind-aria-pressed="pPresC">USD 5.000 a 8.000</button><button type="button" class="chip" data-on-click="presD" aria-pressed="false" data-bind-aria-pressed="pPresD">USD 8.000 a 12.000</button><button type="button" class="chip" data-on-click="presE" aria-pressed="false" data-bind-aria-pressed="pPresE">Más de USD 12.000</button></div></fieldset>
             </div>
-            <label class="campo">Algo más que quieran contarnos<textarea rows="1" data-on-change="setIdea" placeholder="Un destino soñado, presupuesto, una ocasión especial…"></textarea></label>
+            <label class="campo">Algo más que quieran contarnos<textarea rows="1" data-on-change="setIdea" placeholder="Un destino soñado, una ocasión especial…"></textarea></label>
             <div style="display: flex; flex-direction: column; gap: 10px">
-              <div data-if="formErr" hidden><p class="form-err" role="alert">Para enviar, completen los campos marcados con *: nombres, WhatsApp, fecha, cuántos días y al menos una opción de qué tienen ganas de vivir.</p></div>
+              <div data-if="formErr" hidden><p class="form-err" role="alert">Para enviar, completen los campos marcados con *: nombres, WhatsApp, fecha, cuántos días, al menos una opción de qué tienen ganas de vivir y el presupuesto.</p></div>
               <button type="submit" class="enviar">Quiero mi propuesta<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
               <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #6E6064">Al enviar se abre WhatsApp con su consulta lista. Usamos sus datos solo para responderles y no los compartimos con terceros. Pueden pedirnos acceder a ellos, corregirlos o eliminarlos en cualquier momento (Ley 25.326).</p>
             </div>
@@ -1466,12 +1466,14 @@ class Component extends DCLogic {
     if (fecha) lineas.push('Desde: ' + fecha);
     if (this.state.duracion) lineas.push('Duración: ' + this.state.duracion);
     if ((this.state.estilos || []).length) lineas.push('Tenemos ganas de: ' + this.state.estilos.join(', '));
+    if (this.state.presupuesto) lineas.push('Presupuesto por pareja: ' + this.state.presupuesto);
     if (d.idea) { lineas.push(''); lineas.push(d.idea); }
     return 'https://wa.me/5491126536802?text=' + encodeURIComponent(lineas.join('\n'));
   }
   dur(v) { return () => this.setState({ duracion: this.state.duracion === v ? '' : v }); }
+  pres(v) { return () => this.setState({ presupuesto: this.state.presupuesto === v ? '' : v }); }
   est(v) { return () => { const a = (this.state.estilos || []).slice(); const i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); this.setState({ estilos: a }); }; }
-  enFiltro(d) { const f = this.state.filtro || 'Todos'; return f === 'Todos' || d.grupo === f; }
+  enFiltro(d) { return pasaFiltro(d.grupo, d.region, this.state.filtro || 'Todos'); }
   destinos() {
     const medida = 'Itinerario a medida';
     const TAGS = {
@@ -1597,6 +1599,11 @@ class Component extends DCLogic {
       durB: this.dur('11 a 15 días'), pDurB: this.state.duracion === '11 a 15 días' ? 'true' : 'false',
       durC: this.dur('Más de 15 días'), pDurC: this.state.duracion === 'Más de 15 días' ? 'true' : 'false',
       durD: this.dur('Todavía no sabemos'), pDurD: this.state.duracion === 'Todavía no sabemos' ? 'true' : 'false',
+      presA: this.pres('Hasta USD 3.000'), pPresA: this.state.presupuesto === 'Hasta USD 3.000' ? 'true' : 'false',
+      presB: this.pres('USD 3.000 a 5.000'), pPresB: this.state.presupuesto === 'USD 3.000 a 5.000' ? 'true' : 'false',
+      presC: this.pres('USD 5.000 a 8.000'), pPresC: this.state.presupuesto === 'USD 5.000 a 8.000' ? 'true' : 'false',
+      presD: this.pres('USD 8.000 a 12.000'), pPresD: this.state.presupuesto === 'USD 8.000 a 12.000' ? 'true' : 'false',
+      presE: this.pres('Más de USD 12.000'), pPresE: this.state.presupuesto === 'Más de USD 12.000' ? 'true' : 'false',
       estPlaya: this.est('playa'), pPlaya: (this.state.estilos || []).indexOf('playa') >= 0 ? 'true' : 'false',
       estCiudad: this.est('ciudades'), pCiudad: (this.state.estilos || []).indexOf('ciudades') >= 0 ? 'true' : 'false',
       estSafari: this.est('safari'), pSafari: (this.state.estilos || []).indexOf('safari') >= 0 ? 'true' : 'false',
@@ -1606,7 +1613,7 @@ class Component extends DCLogic {
       enviar: (e) => {
         if (e && e.preventDefault) e.preventDefault();
         const d = this.datos || {};
-        const ok = (d.nombres || '').trim() && (d.telefono || '').replace(/\D/g, '').length >= 8 && d.fecha && this.state.duracion && (this.state.estilos || []).length;
+        const ok = (d.nombres || '').trim() && (d.telefono || '').replace(/\D/g, '').length >= 8 && d.fecha && this.state.duracion && (this.state.estilos || []).length && this.state.presupuesto;
         if (!ok) { this.setState({ formErr: true }); return; }
         if (window.__lead) window.__lead();
         const link = this.armarMensaje();
@@ -1643,12 +1650,22 @@ class Component extends DCLogic {
   }
 }
 
+function pasaFiltro(grupo, region, f) {
+  if (!f || f === 'Todos') return true;
+  if (f === 'Brasil') return /brasil/i.test(region || '');
+  if (f === 'Exóticos') return ['Sudamérica', 'Caribe', 'Europa'].indexOf(grupo) < 0;
+  return grupo === f;
+}
 const app = new Component({});
+document.querySelectorAll('#destacados [data-cuenta]').forEach((el) => {
+  const n = [...document.querySelectorAll('#destinos [data-grupo]')].filter((x) => pasaFiltro(x.dataset.grupo, x.dataset.region, el.dataset.cuenta)).length;
+  if (n) el.textContent = n + (n === 1 ? ' destino' : ' destinos');
+});
 function aplicar() {
   const v = app.renderVals();
   document.querySelectorAll('[data-if]').forEach(el => { el.hidden = !v[el.dataset.if]; });
   const f = app.state.filtro || 'Todos';
-  document.querySelectorAll('[data-grupo]').forEach(el => { el.hidden = !(f === 'Todos' || el.dataset.grupo === f); });
+  document.querySelectorAll('[data-grupo]').forEach(el => { el.hidden = !pasaFiltro(el.dataset.grupo, el.dataset.region, f); });
   document.querySelectorAll('[data-filtro]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filtro === f ? 'true' : 'false'));
   document.querySelectorAll('#fichas [data-viaje]').forEach(el => { el.hidden = ('viaje-' + el.dataset.viaje) !== app.state.pagina; });
   document.querySelectorAll('*').forEach(el => {
@@ -1666,7 +1683,7 @@ function manejar(tipo) {
   };
 }
 document.addEventListener('click', manejar('click'));
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-filtro]'); if (b) app.setState({ filtro: b.dataset.filtro }); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-filtro]'); if (b) app.setState({ filtro: b.dataset.filtro }); const t = e.target.closest('[data-ir]'); if (t) app.setState({ filtro: t.dataset.ir }); });
 document.addEventListener('submit', manejar('submit'));
 document.addEventListener('input', manejar('change'));
 document.addEventListener('change', manejar('change'));
@@ -1687,7 +1704,7 @@ document.addEventListener('click', (e) => {
   }
 }, true);
 window.__lead = () => px('Lead', { content_name: 'Formulario de contacto' });
-const PLANTILLAS = {"destacados":"\n          <a href=\"#destinos\" class=\"dest-tile\"><img src=\"{{x.foto}}\" alt=\"{{x.alt}}\" style=\"object-position: {{x.pos}}\"><span class=\"dest-info\"><small>{{x.region}}<\/small><strong>{{x.nombre}}<\/strong><em>{{x.detalle}}<\/em><\/span><\/a>\n        ","destinosMedida":"\n          <article data-grupo=\"{{d.grupo}}\" style=\"position: relative; background: #FFFFFF; border: 1px solid #ECE6D8; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(42,26,31,0.05)\">\n            <img src=\"{{d.foto}}\" alt=\"{{d.alt}}\" style=\"width: 100%; height: 220px; object-fit: cover; object-position: {{d.pos}}; display: block\">\n            <span style=\"position: absolute; top: 14px; left: 14px; background: rgba(255,255,248,0.94); color: #6B2737; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; line-height: 1.2\">{{d.detalle}}<\/span>\n            <div style=\"padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 6px\">\n              <p style=\"margin: 0; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #4E5D3D; font-weight: 600\">{{d.region}}<\/p>\n              <h3 style=\"margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: #6B2737; line-height: 1.1\">{{d.nombre}}<\/h3>\n              <div class=\"tags\" style=\"display: flex; flex-wrap: wrap; gap: 6px\"><span>{{d.t1}}<\/span><span>{{d.t2}}<\/span><span>{{d.t3}}<\/span><\/div>\n              <div class=\"card-btns\"><a href=\"{{d.info}}\" class=\"mas-info\" data-tiene=\"{{d.tiene}}\">Más info<\/a>\n              <a href=\"{{d.wa}}\" target=\"_blank\" rel=\"noopener\" class=\"cotizar\" style=\"margin-top: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; box-sizing: border-box; border-radius: 999px; border: 1px solid #6B2737; color: #6B2737; text-decoration: none; font-size: 14px; font-weight: 600\">\n                <svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3a8.5 8.5 0 1 1 15.5-4.6z\"><\/path><\/svg>\n                Cotizar\n              <\/a><\/div>\n            <\/div>\n          <\/article>\n        ","destinosArmados":"\n          <article data-grupo=\"{{d.grupo}}\" style=\"position: relative; background: #FFFFFF; border: 1px solid #ECE6D8; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(42,26,31,0.05)\">\n            <img src=\"{{d.foto}}\" alt=\"{{d.alt}}\" style=\"width: 100%; height: 220px; object-fit: cover; object-position: {{d.pos}}; display: block\">\n            <span style=\"position: absolute; top: 14px; left: 14px; background: rgba(255,255,248,0.94); color: #6B2737; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; line-height: 1.2\">{{d.detalle}}<\/span>\n            <div style=\"padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 6px\">\n              <p style=\"margin: 0; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #4E5D3D; font-weight: 600\">{{d.region}}<\/p>\n              <h3 style=\"margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: #6B2737; line-height: 1.1\">{{d.nombre}}<\/h3>\n              <div class=\"tags\" style=\"display: flex; flex-wrap: wrap; gap: 6px\"><span>{{d.t1}}<\/span><span>{{d.t2}}<\/span><span>{{d.t3}}<\/span><\/div>\n              <div class=\"card-btns\"><a href=\"{{d.info}}\" class=\"mas-info\" data-tiene=\"{{d.tiene}}\">Más info<\/a>\n              <a href=\"{{d.wa}}\" target=\"_blank\" rel=\"noopener\" class=\"cotizar\" style=\"margin-top: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; box-sizing: border-box; border-radius: 999px; border: 1px solid #6B2737; color: #6B2737; text-decoration: none; font-size: 14px; font-weight: 600\">\n                <svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3a8.5 8.5 0 1 1 15.5-4.6z\"><\/path><\/svg>\n                Cotizar\n              <\/a><\/div>\n            <\/div>\n          <\/article>\n        "};
+const PLANTILLAS = {"destacados":"\n          <a href=\"#destinos\" class=\"dest-tile\"><img src=\"{{x.foto}}\" alt=\"{{x.alt}}\" style=\"object-position: {{x.pos}}\"><span class=\"dest-info\"><small>{{x.region}}<\/small><strong>{{x.nombre}}<\/strong><em>{{x.detalle}}<\/em><\/span><\/a>\n        ","destinosMedida":"\n          <article data-grupo=\"{{d.grupo}}\" data-region=\"{{d.region}}\" style=\"position: relative; background: #FFFFFF; border: 1px solid #ECE6D8; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(42,26,31,0.05)\">\n            <img src=\"{{d.foto}}\" alt=\"{{d.alt}}\" style=\"width: 100%; height: 220px; object-fit: cover; object-position: {{d.pos}}; display: block\">\n            <span style=\"position: absolute; top: 14px; left: 14px; background: rgba(255,255,248,0.94); color: #6B2737; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; line-height: 1.2\">{{d.detalle}}<\/span>\n            <div style=\"padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 6px\">\n              <p style=\"margin: 0; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #4E5D3D; font-weight: 600\">{{d.region}}<\/p>\n              <h3 style=\"margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: #6B2737; line-height: 1.1\">{{d.nombre}}<\/h3>\n              <div class=\"tags\" style=\"display: flex; flex-wrap: wrap; gap: 6px\"><span>{{d.t1}}<\/span><span>{{d.t2}}<\/span><span>{{d.t3}}<\/span><\/div>\n              <div class=\"card-btns\"><a href=\"{{d.info}}\" class=\"mas-info\" data-tiene=\"{{d.tiene}}\">Más info<\/a>\n              <a href=\"{{d.wa}}\" target=\"_blank\" rel=\"noopener\" class=\"cotizar\" style=\"margin-top: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; box-sizing: border-box; border-radius: 999px; border: 1px solid #6B2737; color: #6B2737; text-decoration: none; font-size: 14px; font-weight: 600\">\n                <svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3a8.5 8.5 0 1 1 15.5-4.6z\"><\/path><\/svg>\n                Cotizar\n              <\/a><\/div>\n            <\/div>\n          <\/article>\n        ","destinosArmados":"\n          <article data-grupo=\"{{d.grupo}}\" data-region=\"{{d.region}}\" style=\"position: relative; background: #FFFFFF; border: 1px solid #ECE6D8; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(42,26,31,0.05)\">\n            <img src=\"{{d.foto}}\" alt=\"{{d.alt}}\" style=\"width: 100%; height: 220px; object-fit: cover; object-position: {{d.pos}}; display: block\">\n            <span style=\"position: absolute; top: 14px; left: 14px; background: rgba(255,255,248,0.94); color: #6B2737; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; line-height: 1.2\">{{d.detalle}}<\/span>\n            <div style=\"padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 6px\">\n              <p style=\"margin: 0; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #4E5D3D; font-weight: 600\">{{d.region}}<\/p>\n              <h3 style=\"margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: #6B2737; line-height: 1.1\">{{d.nombre}}<\/h3>\n              <div class=\"tags\" style=\"display: flex; flex-wrap: wrap; gap: 6px\"><span>{{d.t1}}<\/span><span>{{d.t2}}<\/span><span>{{d.t3}}<\/span><\/div>\n              <div class=\"card-btns\"><a href=\"{{d.info}}\" class=\"mas-info\" data-tiene=\"{{d.tiene}}\">Más info<\/a>\n              <a href=\"{{d.wa}}\" target=\"_blank\" rel=\"noopener\" class=\"cotizar\" style=\"margin-top: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; box-sizing: border-box; border-radius: 999px; border: 1px solid #6B2737; color: #6B2737; text-decoration: none; font-size: 14px; font-weight: 600\">\n                <svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3a8.5 8.5 0 1 1 15.5-4.6z\"><\/path><\/svg>\n                Cotizar\n              <\/a><\/div>\n            <\/div>\n          <\/article>\n        "};
 // ===== Contenido desde Google Sheets =====
 (function () {
   const SHEET_ID = '1EmGZcL8Z4HB18LluzvkdskyV8ViVgve2TikvwMspmxs';
@@ -1781,9 +1798,10 @@ const PLANTILLAS = {"destacados":"\n          <a href=\"#destinos\" class=\"dest
     const g1 = document.getElementById('destinos-grid'), g2 = document.getElementById('armados-grid');
     if (g1 && PLANTILLAS.destinosMedida) g1.innerHTML = medida.map((d) => llenar(PLANTILLAS.destinosMedida, 'd', d)).join('');
     if (g2 && PLANTILLAS.destinosArmados) g2.innerHTML = armados.map((d) => llenar(PLANTILLAS.destinosArmados, 'd', d)).join('');
-    const fila = document.querySelector('#destacados .dest-fila');
-    const dq = dest.filter((d) => d.destacado).slice(0, 4);
-    if (fila && PLANTILLAS.destacados && dq.length) fila.innerHTML = dq.map((d) => llenar(PLANTILLAS.destacados, 'x', d)).join('');
+    document.querySelectorAll('#destacados [data-cuenta]').forEach((el) => {
+      const n = dest.filter((d) => pasaFiltro(d.grupo, d.region, el.dataset.cuenta)).length;
+      el.textContent = n + (n === 1 ? ' destino' : ' destinos');
+    });
     const fl = document.getElementById('filtros');
     if (fl) {
       const tpl = fl.querySelector('button');
