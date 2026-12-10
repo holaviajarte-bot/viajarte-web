@@ -1291,11 +1291,19 @@ src="https://www.facebook.com/tr?id=1457643372890743&ev=PageView&noscript=1"
         </div>
       </div>
       <form id="form-viaje" style="flex: 2 1 460px; min-width: 0; background: #FFFFF8; color: #2A1A1F; border-radius: 22px; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 24px 60px rgba(30,36,22,0.28)" data-on-submit="enviar">
-        <div data-if="enviado" hidden>
+        <div data-if="enviadoWa" hidden>
           <div style="padding: 40px 0; display: flex; flex-direction: column; gap: 14px">
             <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 600; font-style: italic; color: #6B2737; line-height: 1.1">¡Gracias! Ya casi está.</p>
             <p style="margin: 0; font-size: 17px; color: #5E4F53">Se abrió WhatsApp con su consulta lista: solo tienen que tocar enviar.</p>
             <a href="https://wa.me/5491126536802" data-bind-href="waLink" target="_blank" rel="noopener" style="color: #6B2737; font-weight: 500; text-underline-offset: 4px">¿No se abrió? Toquen acá</a>
+          </div>
+        </div>
+        <div data-if="enviadoCal" hidden>
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600; color: #6B2737; line-height: 1.1">Elijan día y horario</p>
+            <p style="margin: 0; font-size: 15px; color: #5E4F53">Charlamos 30 minutos por Meet sobre su viaje. Al reservar les llega la confirmación con el link por mail.</p>
+            <iframe id="cal-frame" title="Reservar llamada por Meet" style="width: 100%; height: 700px; border: 0; border-radius: 14px; background: #FFFFFF"></iframe>
+            <a href="https://wa.me/5491126536802" data-bind-href="waLink" target="_blank" rel="noopener" style="color: #6B2737; font-weight: 500; font-size: 14px; text-underline-offset: 4px">¿Prefieren escribirnos por WhatsApp? Toquen acá</a>
           </div>
         </div>
         <div data-if="noEnviado">
@@ -1314,8 +1322,8 @@ src="https://www.facebook.com/tr?id=1457643372890743&ev=PageView&noscript=1"
             <label class="campo">Algo más que quieran contarnos<textarea rows="1" data-on-change="setIdea" placeholder="Un destino soñado, una ocasión especial…"></textarea></label>
             <div style="display: flex; flex-direction: column; gap: 10px">
               <div data-if="formErr" hidden><p class="form-err" role="alert">Para enviar, completen los campos marcados con *: nombres, WhatsApp, fecha, cuántos días, al menos una opción de qué tienen ganas de vivir y el presupuesto.</p></div>
-              <button type="submit" class="enviar">Quiero mi propuesta<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
-              <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #6E6064">Al enviar se abre WhatsApp con su consulta lista. Usamos sus datos solo para responderles y no los compartimos con terceros. Pueden pedirnos acceder a ellos, corregirlos o eliminarlos en cualquier momento (Ley 25.326).</p>
+              <button type="submit" class="enviar">Reservar mi llamada<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+              <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #6E6064">Después eligen día y horario para una llamada de 30 minutos por Meet. Usamos sus datos solo para responderles y no los compartimos con terceros. Pueden pedirnos acceder a ellos, corregirlos o eliminarlos en cualquier momento (Ley 25.326).</p>
             </div>
           </div>
         </div>
@@ -1528,6 +1536,8 @@ class Component extends DCLogic {
   renderVals() {
     return {
       enviado: this.state.enviado,
+      enviadoWa: this.state.enviado && !this.state.agenda,
+      enviadoCal: this.state.enviado && !!this.state.agenda,
       noEnviado: !this.state.enviado,
       formErr: !!this.state.formErr,
       waLink: this.state.waLink,
@@ -1617,6 +1627,14 @@ class Component extends DCLogic {
         if (!ok) { this.setState({ formErr: true }); return; }
         if (window.__lead) window.__lead();
         const link = this.armarMensaje();
+        if (CALENDLY) {
+          const resumen = decodeURIComponent(link.split('?text=')[1]).split('\n').slice(2).filter(Boolean).join('\n');
+          const url = CALENDLY + (CALENDLY.indexOf('?') < 0 ? '?' : '&') + 'hide_gdpr_banner=1&embed_type=Inline&embed_domain=' + encodeURIComponent(location.hostname) + '&name=' + encodeURIComponent((d.nombres || '').trim()) + '&a1=' + encodeURIComponent(resumen);
+          this.setState({ enviado: true, agenda: true, formErr: false, waLink: link });
+          const fr = document.getElementById('cal-frame'); if (fr) fr.src = url;
+          const f = document.getElementById('form-viaje'); if (f && f.scrollIntoView) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
         try { window.open(link, '_blank', 'noopener'); } catch (err) {}
         this.setState({ enviado: true, formErr: false, waLink: link });
       },
@@ -1656,6 +1674,8 @@ function pasaFiltro(grupo, region, f) {
   if (f === 'Exóticos') return ['Sudamérica', 'Caribe', 'Europa'].indexOf(grupo) < 0;
   return grupo === f;
 }
+// Link del evento de Calendly (30 min, Meet). Vacío = el formulario abre WhatsApp como antes.
+const CALENDLY = 'https://calendly.com/holaviajarte/30min';
 const app = new Component({});
 document.querySelectorAll('#destacados [data-cuenta]').forEach((el) => {
   const n = [...document.querySelectorAll('#destinos [data-grupo]')].filter((x) => pasaFiltro(x.dataset.grupo, x.dataset.region, el.dataset.cuenta)).length;
