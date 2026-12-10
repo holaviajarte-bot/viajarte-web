@@ -208,6 +208,7 @@ nav a[aria-current="page"]{color:#6B2737 !important;font-weight:600;text-decorat
 #destacados .dest-fila{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:260px 260px;gap:16px}
 #destacados .dest-tile.grande{grid-row:span 2}
 #destacados .dest-tile.ancho{grid-column:span 2}
+#destinos .desde{margin:10px 0 0 !important;font-size:14px !important;letter-spacing:0 !important;text-transform:none !important;color:#5E4F53 !important;font-weight:400 !important}#destinos .desde b{color:#6B2737;font-size:18px;font-weight:600;letter-spacing:0}#destinos .desde[data-v=""]{display:none}
 #destacados .dest-fila .dest-tile{aspect-ratio:auto}
 #destacados .dest-tile.grande .dest-info strong{font-size:40px}
 #destacados .dest-tile{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:4/3;text-decoration:none;box-shadow:0 8px 24px rgba(42,26,31,0.12)}
@@ -1316,12 +1317,12 @@ src="https://www.facebook.com/tr?id=1457643372890743&ev=PageView&noscript=1"
             </div>
             <div class="grupos">
             <fieldset class="grupo"><legend>¿Cuántos días? *</legend><div class="chips"><button type="button" class="chip" data-on-click="durA" aria-pressed="false" data-bind-aria-pressed="pDurA">7 a 10 días</button><button type="button" class="chip" data-on-click="durB" aria-pressed="false" data-bind-aria-pressed="pDurB">11 a 15 días</button><button type="button" class="chip" data-on-click="durC" aria-pressed="false" data-bind-aria-pressed="pDurC">Más de 15</button><button type="button" class="chip" data-on-click="durD" aria-pressed="false" data-bind-aria-pressed="pDurD">No sabemos</button></div></fieldset>
-            <fieldset class="grupo"><legend>¿Qué tienen ganas de vivir? *</legend><div class="chips"><button type="button" class="chip" data-on-click="estPlaya" aria-pressed="false" data-bind-aria-pressed="pPlaya">Playa</button><button type="button" class="chip" data-on-click="estCiudad" aria-pressed="false" data-bind-aria-pressed="pCiudad">Ciudades</button><button type="button" class="chip" data-on-click="estSafari" aria-pressed="false" data-bind-aria-pressed="pSafari">Safari</button><button type="button" class="chip" data-on-click="estMontana" aria-pressed="false" data-bind-aria-pressed="pMontana">Montaña</button><button type="button" class="chip" data-on-click="estCultura" aria-pressed="false" data-bind-aria-pressed="pCultura">Cultura</button></div></fieldset>
+            <fieldset class="grupo"><legend>¿Qué tienen ganas de vivir? *</legend><div class="chips"><button type="button" class="chip" data-on-click="estPlaya" aria-pressed="false" data-bind-aria-pressed="pPlaya">Playa</button><button type="button" class="chip" data-on-click="estCiudad" aria-pressed="false" data-bind-aria-pressed="pCiudad">Ciudades</button><button type="button" class="chip" data-on-click="estSafari" aria-pressed="false" data-bind-aria-pressed="pSafari">Safari</button><button type="button" class="chip" data-on-click="estMontana" aria-pressed="false" data-bind-aria-pressed="pMontana">Montaña</button><button type="button" class="chip" data-on-click="estCultura" aria-pressed="false" data-bind-aria-pressed="pCultura">Cultura</button><button type="button" class="chip" data-on-click="estDestino" aria-pressed="false" data-bind-aria-pressed="pDestino">Un destino en particular</button></div><div data-if="conDestino" hidden><label class="campo" style="margin-top:14px">¿Cuál destino?<input id="f-destino" type="text" list="lista-destinos" autocomplete="off" placeholder="Ej.: Maldivas" data-on-change="setDestino"></label><datalist id="lista-destinos"></datalist></div></fieldset>
             <fieldset class="grupo"><legend>Presupuesto aproximado por pareja *</legend><div class="chips"><button type="button" class="chip" data-on-click="presA" aria-pressed="false" data-bind-aria-pressed="pPresA">Hasta USD 3.000</button><button type="button" class="chip" data-on-click="presB" aria-pressed="false" data-bind-aria-pressed="pPresB">USD 3.000 a 5.000</button><button type="button" class="chip" data-on-click="presC" aria-pressed="false" data-bind-aria-pressed="pPresC">USD 5.000 a 8.000</button><button type="button" class="chip" data-on-click="presD" aria-pressed="false" data-bind-aria-pressed="pPresD">USD 8.000 a 12.000</button><button type="button" class="chip" data-on-click="presE" aria-pressed="false" data-bind-aria-pressed="pPresE">Más de USD 12.000</button></div></fieldset>
             </div>
-            <label class="campo">Algo más que quieran contarnos<textarea rows="1" data-on-change="setIdea" placeholder="Un destino soñado, una ocasión especial…"></textarea></label>
+            <label class="campo">Algo más que quieran contarnos<textarea rows="1" data-on-change="setIdea" placeholder="Una ocasión especial, algo que no quieran perderse…"></textarea></label>
             <div style="display: flex; flex-direction: column; gap: 10px">
-              <div data-if="formErr" hidden><p class="form-err" role="alert">Para enviar, completen los campos marcados con *: nombres, WhatsApp, fecha, cuántos días, al menos una opción de qué tienen ganas de vivir y el presupuesto.</p></div>
+              <div data-if="formErr" hidden><p class="form-err" role="alert">Para enviar, completen los campos marcados con *: nombres, WhatsApp, fecha, cuántos días, al menos una opción de qué tienen ganas de vivir (si eligen un destino en particular, escríbanlo) y el presupuesto.</p></div>
               <button type="submit" class="enviar">Reservar mi llamada<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
               <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #6E6064">Después eligen día y horario para una llamada de 30 minutos por Meet. Usamos sus datos solo para responderles y no los compartimos con terceros. Pueden pedirnos acceder a ellos, corregirlos o eliminarlos en cualquier momento (Ley 25.326).</p>
             </div>
@@ -1473,7 +1474,9 @@ class Component extends DCLogic {
     if (d.telefono) lineas.push('WhatsApp: ' + d.telefono);
     if (fecha) lineas.push('Desde: ' + fecha);
     if (this.state.duracion) lineas.push('Duración: ' + this.state.duracion);
-    if ((this.state.estilos || []).length) lineas.push('Tenemos ganas de: ' + this.state.estilos.join(', '));
+    const ganas = (this.state.estilos || []).filter((x) => x !== 'destino');
+    if (ganas.length) lineas.push('Tenemos ganas de: ' + ganas.join(', '));
+    if ((this.state.estilos || []).indexOf('destino') >= 0 && (d.destino || '').trim()) lineas.push('Destino: ' + d.destino.trim());
     if (this.state.presupuesto) lineas.push('Presupuesto por pareja: ' + this.state.presupuesto);
     if (d.idea) { lineas.push(''); lineas.push(d.idea); }
     return 'https://wa.me/5491126536802?text=' + encodeURIComponent(lineas.join('\n'));
@@ -1536,6 +1539,7 @@ class Component extends DCLogic {
   renderVals() {
     return {
       enviado: this.state.enviado,
+      conDestino: (this.state.estilos || []).indexOf('destino') >= 0,
       enviadoWa: this.state.enviado && !this.state.agenda,
       enviadoCal: this.state.enviado && !!this.state.agenda,
       noEnviado: !this.state.enviado,
@@ -1618,12 +1622,14 @@ class Component extends DCLogic {
       estCiudad: this.est('ciudades'), pCiudad: (this.state.estilos || []).indexOf('ciudades') >= 0 ? 'true' : 'false',
       estSafari: this.est('safari'), pSafari: (this.state.estilos || []).indexOf('safari') >= 0 ? 'true' : 'false',
       estMontana: this.est('montaña'), pMontana: (this.state.estilos || []).indexOf('montaña') >= 0 ? 'true' : 'false',
+      estDestino: this.est('destino'), pDestino: (this.state.estilos || []).indexOf('destino') >= 0 ? 'true' : 'false',
+      setDestino: this.campo('destino'),
       estCultura: this.est('cultura'), pCultura: (this.state.estilos || []).indexOf('cultura') >= 0 ? 'true' : 'false',
       setIdea: this.campo('idea'),
       enviar: (e) => {
         if (e && e.preventDefault) e.preventDefault();
         const d = this.datos || {};
-        const ok = (d.nombres || '').trim() && (d.telefono || '').replace(/\D/g, '').length >= 8 && d.fecha && this.state.duracion && (this.state.estilos || []).length && this.state.presupuesto;
+        const ok = (d.nombres || '').trim() && (d.telefono || '').replace(/\D/g, '').length >= 8 && d.fecha && this.state.duracion && (this.state.estilos || []).length && this.state.presupuesto && ((this.state.estilos || []).indexOf('destino') < 0 || (d.destino || '').trim());
         if (!ok) { this.setState({ formErr: true }); return; }
         if (window.__lead) window.__lead();
         const link = this.armarMensaje();
@@ -1676,7 +1682,31 @@ function pasaFiltro(grupo, region, f) {
 }
 // Link del evento de Calendly (30 min, Meet). Vacío = el formulario abre WhatsApp como antes.
 const CALENDLY = 'https://calendly.com/holaviajarte/30min';
+function precioDesde(v) {
+  v = String(v || '').trim();
+  if (!v) return '';
+  if (/^[\d.,\s]+$/.test(v)) { const n = parseInt(v.replace(/\D/g, ''), 10); return n ? 'USD ' + n.toLocaleString('es-AR') + ' por persona' : ''; }
+  return v;
+}
+function llenarListaDestinos(nombres) {
+  const dl = document.getElementById('lista-destinos'); if (!dl) return;
+  const n = (nombres || [...document.querySelectorAll('#destinos article h3')].map((h) => h.textContent.trim())).filter((x, i, a) => x && a.indexOf(x) === i);
+  dl.innerHTML = n.map((x) => '<option value="' + x.replace(/"/g, '&quot;') + '"></option>').join('');
+}
 const app = new Component({});
+llenarListaDestinos();
+document.addEventListener('click', (e) => {
+  const c = e.target.closest('#destinos a.cotizar'); if (!c) return;
+  const h = c.closest('article') && c.closest('article').querySelector('h3'); if (!h) return;
+  e.preventDefault();
+  const nombre = h.textContent.trim();
+  const est = (app.state.estilos || []).slice(); if (est.indexOf('destino') < 0) est.push('destino');
+  app.datos = app.datos || {}; app.datos.destino = nombre;
+  app.setState({ estilos: est });
+  setTimeout(() => { const i = document.getElementById('f-destino'); if (i) i.value = nombre; }, 0);
+  if (location.hash !== '#contacto') location.hash = 'contacto';
+  else { const ct = document.getElementById('contacto'); if (ct) ct.scrollIntoView({ behavior: 'smooth' }); }
+});
 document.querySelectorAll('#destacados [data-cuenta]').forEach((el) => {
   const n = [...document.querySelectorAll('#destinos [data-grupo]')].filter((x) => pasaFiltro(x.dataset.grupo, x.dataset.region, el.dataset.cuenta)).length;
   if (n) el.textContent = n + (n === 1 ? ' destino' : ' destinos');
@@ -1724,7 +1754,7 @@ document.addEventListener('click', (e) => {
   }
 }, true);
 window.__lead = () => px('Lead', { content_name: 'Formulario de contacto' });
-const PLANTILLAS = {"destacados":"\n          <a href=\"#destinos\" class=\"dest-tile\"><img src=\"{{x.foto}}\" alt=\"{{x.alt}}\" style=\"object-position: {{x.pos}}\"><span class=\"dest-info\"><small>{{x.region}}<\/small><strong>{{x.nombre}}<\/strong><em>{{x.detalle}}<\/em><\/span><\/a>\n        ","destinosMedida":"\n          <article data-grupo=\"{{d.grupo}}\" data-region=\"{{d.region}}\" style=\"position: relative; background: #FFFFFF; border: 1px solid #ECE6D8; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(42,26,31,0.05)\">\n            <img src=\"{{d.foto}}\" alt=\"{{d.alt}}\" style=\"width: 100%; height: 220px; object-fit: cover; object-position: {{d.pos}}; display: block\">\n            <span style=\"position: absolute; top: 14px; left: 14px; background: rgba(255,255,248,0.94); color: #6B2737; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; line-height: 1.2\">{{d.detalle}}<\/span>\n            <div style=\"padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 6px\">\n              <p style=\"margin: 0; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #4E5D3D; font-weight: 600\">{{d.region}}<\/p>\n              <h3 style=\"margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: #6B2737; line-height: 1.1\">{{d.nombre}}<\/h3>\n              <div class=\"tags\" style=\"display: flex; flex-wrap: wrap; gap: 6px\"><span>{{d.t1}}<\/span><span>{{d.t2}}<\/span><span>{{d.t3}}<\/span><\/div>\n              <div class=\"card-btns\"><a href=\"{{d.info}}\" class=\"mas-info\" data-tiene=\"{{d.tiene}}\">Más info<\/a>\n              <a href=\"{{d.wa}}\" target=\"_blank\" rel=\"noopener\" class=\"cotizar\" style=\"margin-top: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; box-sizing: border-box; border-radius: 999px; border: 1px solid #6B2737; color: #6B2737; text-decoration: none; font-size: 14px; font-weight: 600\">\n                <svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3a8.5 8.5 0 1 1 15.5-4.6z\"><\/path><\/svg>\n                Cotizar\n              <\/a><\/div>\n            <\/div>\n          <\/article>\n        ","destinosArmados":"\n          <article data-grupo=\"{{d.grupo}}\" data-region=\"{{d.region}}\" style=\"position: relative; background: #FFFFFF; border: 1px solid #ECE6D8; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(42,26,31,0.05)\">\n            <img src=\"{{d.foto}}\" alt=\"{{d.alt}}\" style=\"width: 100%; height: 220px; object-fit: cover; object-position: {{d.pos}}; display: block\">\n            <span style=\"position: absolute; top: 14px; left: 14px; background: rgba(255,255,248,0.94); color: #6B2737; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; line-height: 1.2\">{{d.detalle}}<\/span>\n            <div style=\"padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 6px\">\n              <p style=\"margin: 0; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #4E5D3D; font-weight: 600\">{{d.region}}<\/p>\n              <h3 style=\"margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: #6B2737; line-height: 1.1\">{{d.nombre}}<\/h3>\n              <div class=\"tags\" style=\"display: flex; flex-wrap: wrap; gap: 6px\"><span>{{d.t1}}<\/span><span>{{d.t2}}<\/span><span>{{d.t3}}<\/span><\/div>\n              <div class=\"card-btns\"><a href=\"{{d.info}}\" class=\"mas-info\" data-tiene=\"{{d.tiene}}\">Más info<\/a>\n              <a href=\"{{d.wa}}\" target=\"_blank\" rel=\"noopener\" class=\"cotizar\" style=\"margin-top: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; box-sizing: border-box; border-radius: 999px; border: 1px solid #6B2737; color: #6B2737; text-decoration: none; font-size: 14px; font-weight: 600\">\n                <svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3a8.5 8.5 0 1 1 15.5-4.6z\"><\/path><\/svg>\n                Cotizar\n              <\/a><\/div>\n            <\/div>\n          <\/article>\n        "};
+const PLANTILLAS = {"destacados":"\n          <a href=\"#destinos\" class=\"dest-tile\"><img src=\"{{x.foto}}\" alt=\"{{x.alt}}\" style=\"object-position: {{x.pos}}\"><span class=\"dest-info\"><small>{{x.region}}<\/small><strong>{{x.nombre}}<\/strong><em>{{x.detalle}}<\/em><\/span><\/a>\n        ","destinosMedida":"\n          <article data-grupo=\"{{d.grupo}}\" data-region=\"{{d.region}}\" style=\"position: relative; background: #FFFFFF; border: 1px solid #ECE6D8; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(42,26,31,0.05)\">\n            <img src=\"{{d.foto}}\" alt=\"{{d.alt}}\" style=\"width: 100%; height: 220px; object-fit: cover; object-position: {{d.pos}}; display: block\">\n            <span style=\"position: absolute; top: 14px; left: 14px; background: rgba(255,255,248,0.94); color: #6B2737; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; line-height: 1.2\">{{d.detalle}}<\/span>\n            <div style=\"padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 6px\">\n              <p style=\"margin: 0; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #4E5D3D; font-weight: 600\">{{d.region}}<\/p>\n              <h3 style=\"margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: #6B2737; line-height: 1.1\">{{d.nombre}}<\/h3>\n              <div class=\"tags\" style=\"display: flex; flex-wrap: wrap; gap: 6px\"><span>{{d.t1}}<\/span><span>{{d.t2}}<\/span><span>{{d.t3}}<\/span><\/div><p class=\"desde\" data-v=\"{{d.desde}}\">Desde <b>{{d.desde}}<\/b><\/p>\n              <div class=\"card-btns\"><a href=\"{{d.info}}\" class=\"mas-info\" data-tiene=\"{{d.tiene}}\">Más info<\/a>\n              <a href=\"{{d.wa}}\" target=\"_blank\" rel=\"noopener\" class=\"cotizar\" style=\"margin-top: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; box-sizing: border-box; border-radius: 999px; border: 1px solid #6B2737; color: #6B2737; text-decoration: none; font-size: 14px; font-weight: 600\">\n                <svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3a8.5 8.5 0 1 1 15.5-4.6z\"><\/path><\/svg>\n                Cotizar\n              <\/a><\/div>\n            <\/div>\n          <\/article>\n        ","destinosArmados":"\n          <article data-grupo=\"{{d.grupo}}\" data-region=\"{{d.region}}\" style=\"position: relative; background: #FFFFFF; border: 1px solid #ECE6D8; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(42,26,31,0.05)\">\n            <img src=\"{{d.foto}}\" alt=\"{{d.alt}}\" style=\"width: 100%; height: 220px; object-fit: cover; object-position: {{d.pos}}; display: block\">\n            <span style=\"position: absolute; top: 14px; left: 14px; background: rgba(255,255,248,0.94); color: #6B2737; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; line-height: 1.2\">{{d.detalle}}<\/span>\n            <div style=\"padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 6px\">\n              <p style=\"margin: 0; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #4E5D3D; font-weight: 600\">{{d.region}}<\/p>\n              <h3 style=\"margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: #6B2737; line-height: 1.1\">{{d.nombre}}<\/h3>\n              <div class=\"tags\" style=\"display: flex; flex-wrap: wrap; gap: 6px\"><span>{{d.t1}}<\/span><span>{{d.t2}}<\/span><span>{{d.t3}}<\/span><\/div><p class=\"desde\" data-v=\"{{d.desde}}\">Desde <b>{{d.desde}}<\/b><\/p>\n              <div class=\"card-btns\"><a href=\"{{d.info}}\" class=\"mas-info\" data-tiene=\"{{d.tiene}}\">Más info<\/a>\n              <a href=\"{{d.wa}}\" target=\"_blank\" rel=\"noopener\" class=\"cotizar\" style=\"margin-top: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; box-sizing: border-box; border-radius: 999px; border: 1px solid #6B2737; color: #6B2737; text-decoration: none; font-size: 14px; font-weight: 600\">\n                <svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3a8.5 8.5 0 1 1 15.5-4.6z\"><\/path><\/svg>\n                Cotizar\n              <\/a><\/div>\n            <\/div>\n          <\/article>\n        "};
 // ===== Contenido desde Google Sheets =====
 (function () {
   const SHEET_ID = '1EmGZcL8Z4HB18LluzvkdskyV8ViVgve2TikvwMspmxs';
@@ -1802,7 +1832,7 @@ const PLANTILLAS = {"destacados":"\n          <a href=\"#destinos\" class=\"dest
         detalle: col(r, 'duración') || col(r, 'duracion') || (armado ? '' : 'Itinerario a medida'),
         foto: foto(col(r, 'foto')), pos: 'center', alt: nombre, slug: slug(nombre),
         t1: tags[0] || '', t2: tags[1] || '', t3: tags[2] || '', t4: tags[3] || '',
-        destacado: si(col(r, 'destacado')), intro: col(r, 'intro'),
+        destacado: si(col(r, 'destacado')), intro: col(r, 'intro'), desde: precioDesde(col(r, 'desde')),
         hacer: lineas(col(r, 'qué pueden') || col(r, 'que pueden')), incluye: lineas(col(r, 'qué incluye') || col(r, 'que incluye')),
         noches: col(r, 'cuántas') || col(r, 'cuantas'), epoca: col(r, 'mejor'), llega: col(r, 'cómo se') || col(r, 'como se'),
         doc: col(r, 'documenta'), itin: lineas(col(r, 'itinerario')).filter((x) => x.indexOf('·') > 0), fotosExtra: lineas(col(r, 'fotos extra')).map(foto)
@@ -1818,6 +1848,7 @@ const PLANTILLAS = {"destacados":"\n          <a href=\"#destinos\" class=\"dest
     const g1 = document.getElementById('destinos-grid'), g2 = document.getElementById('armados-grid');
     if (g1 && PLANTILLAS.destinosMedida) g1.innerHTML = medida.map((d) => llenar(PLANTILLAS.destinosMedida, 'd', d)).join('');
     if (g2 && PLANTILLAS.destinosArmados) g2.innerHTML = armados.map((d) => llenar(PLANTILLAS.destinosArmados, 'd', d)).join('');
+    llenarListaDestinos(dest.map((d) => d.nombre));
     document.querySelectorAll('#destacados [data-cuenta]').forEach((el) => {
       const n = dest.filter((d) => pasaFiltro(d.grupo, d.region, el.dataset.cuenta)).length;
       el.textContent = n + (n === 1 ? ' destino' : ' destinos');
